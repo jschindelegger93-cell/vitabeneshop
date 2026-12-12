@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { produkte, situationen } from '../lib/content';
+const fragen = [
+  { id: 'wer', titel: 'Für wen suchen Sie?', opts: [['selbst', 'user', 'Für mich selbst'], ['angehoerige', 'users', 'Für Angehörige'], ['profi', 'stethoscope', 'Beruflich']] },
+  { id: 'sit', titel: 'Was trifft am ehesten zu?', opts: situationen.map((x) => [x.slug, x.icon, x.name, x.kurz]) },
+  { id: 'mob', titel: 'Wie mobil ist die Person?', opts: [['gut', 'footprints', 'Geht selbstständig'], ['unsicher', 'grip', 'Geht unsicher oder mit Hilfe'], ['bett', 'bed-double', 'Überwiegend im Bett oder Sessel']] },
+  { id: 'zeit', titel: 'Wie dringend ist es?', opts: [['sofort', 'zap', 'Sofort', 'in den nächsten Tagen'], ['bald', 'calendar', 'In 1–2 Wochen'], ['vorsorge', 'sun', 'Zur Vorsorge', 'kein Zeitdruck']] },
+];
+---
+<Layout title="Hilfsmittel-Finder | vitabene Shop" description="In 4 Fragen und etwa einer Minute zur persönlichen Empfehlung: Welche Pflegehilfsmittel passen zu Ihrer Situation?">
+  <PageHead crumbs={[{ label: 'Hilfsmittel-Finder' }]} eyebrow="ca. 1 Minute" title="Welche Hilfsmittel passen zu Ihnen?" lead="Vier kurze Fragen – danach zeigen wir Ihnen, was sich in Ihrer Situation bewährt hat." />
+  <section class="sec" style="padding-top:2.5rem">
+    <div class="wrap">
+      <div class="finder" id="finder">
+        <div class="modal__prog" style="padding:0 0 1rem">
+          <div><span id="fi-num">Frage 1 von 4</span><button class="link-arrow" type="button" id="fi-back" hidden>← Zurück</button></div>
+          <div class="progress"><i id="fi-bar"></i></div>
+        </div>
+        {fragen.map((f, i) => (
+          <fieldset class="mstep" data-q={f.id} hidden={i > 0} style="border:0;padding:0;margin:0">
+            <legend><h2 style="font-size:1.75rem">{f.titel}</h2></legend>
+            <div class="choices">
+              {f.opts.map(([v, ic, t, sub]) => (
+                <div class="choice">
+                  <input type="radio" name={f.id} id={`${f.id}-${v}`} value={v} data-label={t} />
+                  <label for={`${f.id}-${v}`}><Icon name={ic} /><b>{t}</b>{sub}</label>
+                </div>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </div>
+      <div id="fi-result" hidden>
+        <div class="sec-head center" style="margin-top:1rem">
+          <span class="eyebrow">Ihre Empfehlung</span>
+          <h2>Das passt zu Ihrer Situation</h2>
+          <p id="fi-why"></p>
+        </div>
+        <div class="grid grid--4" id="fi-list">{produkte.map((p) => <ProductCard p={p} />)}</div>
+        <div class="cta-row" style="justify-content:center;margin-top:2rem">
+          <button class="btn btn--primary" type="button" data-modal data-produkt="Finder-Empfehlung">Empfehlung besprechen<Icon name="arrow-right" size={20} /></button>
+          <button class="btn btn--outline" type="button" id="fi-again">Neu starten</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { track } from '../scripts/main.ts';
+    const steps = [...document.querySelectorAll<HTMLElement>('#finder .mstep')];
+    const ans: Record<string, { v: string; l: string }> = {};
+    let cur = 0, started = false;
+    const show = (n: number) => {
+      cur = n;
+      steps.forEach((s, i) => (s.hidden = i !== n));
+      document.getElementById('fi-num')!.textContent = `Frage ${n + 1} von ${steps.length}`;
+      document.getElementById('fi-bar')!.style.width = `${((n + 1) / steps.length) * 100}%`;
+      document.getElementById('fi-back')!.hidden = n === 0;
+    };
+    const result = () => {
+      const sit = ans.sit.v, mob = ans.mob.v;
+      const cards = [...document.querySelectorAll<HTMLElement>('#fi-list [data-card]')];
+      const score = (c: HTMLElement) => {
+        const tags = c.dataset.sit!.split(' ');
+        let s = tags.includes(sit) ? 3 : 0;
+        if (mob === 'bett' && tags.includes('bettlaegerig')) s += 2;
+        if (mob === 'unsicher' && (tags.includes('sturz') || tags.includes('mobil'))) s += 2;
+        if (mob === 'gut' && tags.includes('vital')) s += 1;
+        if (ans.wer.v === 'angehoerige' && tags.includes('angehoerige')) s += 1;
+        if (c.dataset.best === '1') s += 0.5;
+        if (ans.zeit.v === 'sofort' && c.dataset.miete === '1') s += 0.5;
+        return s;
+      };
+      const ranked = cards.map((c) => ({ c, s: score(c) })).sort((a, b) => b.s - a.s);
+      const list = document.getElementById('fi-list')!;
+      ranked.forEach(({ c }, i) => { c.hidden = i >= 4; list.appendChild(c); });
+      document.getElementById('fi-why')!.textContent = `Weil Sie „${ans.sit.l}“ und „${ans.mob.l}“ angegeben haben${ans.zeit.v === 'sofort' ? ' – und es schnell gehen soll. Alle gezeigten Produkte sind in 2–3 Werktagen bei Ihnen.' : '.'}`;
+      document.getElementById('finder')!.hidden = true;
+      document.getElementById('fi-result')!.hidden = false;
+      track('finder_complete', { situation: sit, mobil: mob });
+      document.getElementById('fi-result')!.scrollIntoView({ block: 'start' });
+    };
+    document.getElementById('finder')!.addEventListener('change', (e) => {
+      const i = e.target as HTMLInputElement;
+      if (!started) { started = true; track('finder_start'); }
+      ans[i.name] = { v: i.value, l: i.dataset.label! };
+      setTimeout(() => (cur < steps.length - 1 ? show(cur + 1) : result()), 180);
+    });
+    document.getElementById('fi-back')!.addEventListener('click', () => show(cur - 1));
+    document.getElementById('fi-again')!.addEventListener('click', () => {
+      document.querySelectorAll<HTMLInputElement>('#finder input').forEach((i) => (i.checked = false));
+      document.getElementById('finder')!.hidden = false;
+      document.getElementById('fi-result')!.hidden = true;
+      show(0);
+    });
+    show(0);
+  </script>
+</Layout>

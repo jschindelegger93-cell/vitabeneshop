@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { produkte, kategorien, ratgeber } from '../../lib/content';
+import { crumbSchema } from '../../lib/schema';
+export function getStaticPaths() {
+  return kategorien.map((k) => ({ params: { slug: k.slug }, props: { k } }));
+}
+const { k } = Astro.props;
+const list = produkte.filter((p) => p.kategorie === k.slug);
+const crumbs = [{ label: 'Alle Produkte', href: '/produkte/' }, { label: k.name }];
+const artikel = ratgeber.filter((a) => (a.kategorien || []).includes(k.slug)).slice(0, 3);
+---
+<Layout title={`${k.name} kaufen | vitabene Shop`} description={`${k.kurz}. ${k.text}`.slice(0, 155)} schema={[crumbSchema(Astro.site, crumbs)]}>
+  <PageHead crumbs={crumbs} eyebrow="Kategorie" title={k.name} lead={k.text} />
+  <section class="sec" style="padding-top:2.5rem">
+    <div class="wrap">
+      <p class="small">{list.length} Produkte</p>
+      <div class="grid grid--4">{list.map((p) => <ProductCard p={p} />)}</div>
+      {artikel.length > 0 && (
+        <div style="margin-top:4rem">
+          <h2>Passende Ratgeber</h2>
+          <div class="grid grid--3">
+            {artikel.map((a) => (
+              <a class="acard" href={`/ratgeber/${a.slug}/`}><span class="tag">{a.kategorie}</span><strong>{a.titel}</strong><span>{a.teaser}</span><span class="more">Weiterlesen →</span></a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+  <CtaBand />
+</Layout>

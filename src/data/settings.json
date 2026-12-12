@@ -1,0 +1,21 @@
+{
+  "name": "vitabene",
+  "claim": "Hilfsmittel für ein gutes Leben zu Hause",
+  "telefon": "+43 676 76 111 60",
+  "telefonLink": "+436767611160",
+  "telefon2": "+43 7445 20940",
+  "whatsapp": "436767611160",
+  "email": "betreuung@vitabene.at",
+  "ort": "Hollenstein an der Ybbs",
+  "region": "Niederösterreich",
+  "land": "AT",
+  "zeiten": "Mo–Fr 8–17 Uhr",
+  "liefergebiet": "Versand in ganz Österreich, Deutschland und der Schweiz",
+  "versandfreiAb": 79,
+  "versandkosten": 5.9,
+  "announcements": [
+    { "text": "Versandkostenfrei ab € 79 in ganz Österreich", "link": "/produkte/" },
+    { "text": "Pflegebett in 2–3 Werktagen geliefert und aufgebaut", "link": "/pflegebett-mieten/" },
+    { "text": "Persönliche Beratung: +43 676 76 111 60", "link": "tel:+436767611160" }
+  ]
+}

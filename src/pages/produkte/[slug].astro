@@ -1,0 +1,92 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Faq from '../../components/Faq.astro';
+import { produkte, kat, euro, settings as s } from '../../lib/content';
+import { crumbSchema, faqSchema } from '../../lib/schema';
+export function getStaticPaths() {
+  return produkte.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const k = kat(p.kategorie);
+const kurzName = p.name.replace('vitabene ', '');
+const crumbs = [{ label: k.name, href: `/kategorie/${k.slug}/` }, { label: kurzName }];
+const related = produkte.filter((x) => x.slug !== p.slug && (x.kategorie === p.kategorie || x.situationen.some((t: string) => p.situationen.includes(t)))).slice(0, 4);
+const aboPreis = Math.round(p.preis * 0.9 * 100) / 100;
+const pfaq = [
+  { q: `Wie schnell ist ${kurzName} bei mir?`, a: `Lieferzeit: ${p.lieferzeit}. Ab ${euro(s.versandfreiAb)} Bestellwert liefern wir in Österreich versandkostenfrei.` },
+  p.miete
+    ? { q: 'Kann ich das Produkt auch mieten?', a: `Ja, ab ${euro(p.miete)} pro Monat (Richtpreis). Die Miete ist monatlich kündbar. Entscheiden Sie sich in den ersten drei Monaten für den Kauf, rechnen wir die bezahlte Miete an.` }
+    : { q: 'Kann ich das Produkt zurückgeben?', a: 'Ja, innerhalb von 14 Tagen. Hygieneartikel nehmen wir nur originalverpackt zurück.' },
+  { q: 'Gibt es einen Zuschuss vom Versicherungsträger?', a: 'Für viele Hilfsmittel ist mit ärztlicher Verordnung ein Kostenzuschuss möglich. Bitte fragen Sie vor dem Kauf bei Ihrem Versicherungsträger nach – wir stellen gerne einen Kostenvoranschlag aus.' },
+];
+const product = {
+  '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.kurz, category: k.name,
+  brand: { '@type': 'Brand', name: 'vitabene' },
+  offers: { '@type': 'Offer', price: p.preis, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: new URL(`/produkte/${p.slug}/`, Astro.site).href },
+};
+---
+<Layout title={p.seoTitel} description={p.seoBeschreibung} schema={[product, crumbSchema(Astro.site, crumbs), faqSchema(pfaq)]}>
+  <PageHead crumbs={crumbs} title={kurzName} lead={p.kurz} />
+  <section class="sec" style="padding-top:2.5rem">
+    <div class="wrap pd">
+      <div class="pd__media">
+        <div class="pvis pvis--lg">
+          {p.badge && <span class="badge">{p.badge}</span>}
+          <Icon name={p.icon} size={160} /><span class="pvis__cap">Produktfoto folgt</span>
+        </div>
+      </div>
+      <div>
+        <ul class="checks" style="margin-top:0">{p.vorteile.map((v: string) => <li><Icon name="check" size={22} />{v}</li>)}</ul>
+        <div class="buybox" data-buybox>
+          <div class="price" style="font-size:2rem;margin-bottom:1rem">
+            {p.preisAlt && <del>{euro(p.preisAlt)}</del>}{euro(p.preis)}
+            <small>inkl. USt. · Lieferzeit: {p.lieferzeit}</small>
+          </div>
+          {(p.miete || p.abo) && (
+            <div class="opt" role="radiogroup" aria-label="Variante">
+              <label><input type="radio" name="modus" value="kauf" data-preis={p.preis} checked /><span><b>Kaufen</b><br /><span class="small">einmalig</span></span><span class="r">{euro(p.preis)}</span></label>
+              {p.miete && <label><input type="radio" name="modus" value="miete" data-preis={p.miete} /><span><b>Mieten</b><br /><span class="small">monatlich kündbar, Richtpreis</span></span><span class="r">{euro(p.miete)} / Monat</span></label>}
+              {p.abo && <label><input type="radio" name="modus" value="abo" data-preis={aboPreis} /><span><b>Im Abo – 10 % sparen</b><br /><span class="small">alle 4 Wochen, jederzeit pausierbar</span></span><span class="r">{euro(aboPreis)}</span></label>}
+            </div>
+          )}
+          <div class="buyrow">
+            <div class="qty" aria-label="Menge">
+              <button type="button" data-qty="-1" aria-label="Menge verringern"><Icon name="minus" size={18} /></button>
+              <output aria-live="polite">1</output>
+              <button type="button" data-qty="1" aria-label="Menge erhöhen"><Icon name="plus" size={18} /></button>
+            </div>
+            <button class="btn btn--primary" type="button" data-add={p.slug} data-name={p.name} data-preis={p.preis} data-icon={p.icon}><Icon name="shopping-bag" size={20} />In den Warenkorb</button>
+          </div>
+          <p class="small" style="margin:1rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap">
+            <span>✓ Kauf auf Rechnung</span><span>✓ 14 Tage Rückgabe</span><span>✓ Versandkostenfrei ab {euro(s.versandfreiAb)}</span>
+          </p>
+        </div>
+        <div class="note">
+          <Icon name="phone" />
+          <span>Unsicher, ob es passt? <button class="link-arrow" style="display:inline;min-height:0;text-decoration:underline" type="button" data-modal data-produkt={p.name}>Kostenlos beraten lassen</button> oder anrufen: <a href={`tel:${s.telefonLink}`} data-track="phone_click"><b>{s.telefon}</b></a></span>
+        </div>
+        <h2 style="margin-top:2.5rem">Für wen geeignet?</h2>
+        <p>{p.geeignet}</p>
+        <div class="prose"><p.Content /></div>
+        {p.montage && <div class="note" style="margin-top:1rem"><Icon name="wrench" /><span><b>Lieferung, Aufbau und Einschulung inklusive.</b> Unser Fachpartner bringt das Bett in den Wohnraum, baut es auf und erklärt die Bedienung.</span></div>}
+        <h2 style="margin-top:2.5rem">Ausstattung & Daten</h2>
+        <table class="specs"><tbody>{p.ausstattung.map((a: any) => <tr><th scope="row">{a.label}</th><td>{a.wert}</td></tr>)}</tbody></table>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec--white">
+    <div class="wrap">
+      <div class="sec-head center"><span class="eyebrow">Fragen zum Produkt</span><h2>Gut zu wissen</h2></div>
+      <Faq items={pfaq} />
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Passt dazu</span><h2>Wird oft gemeinsam gebraucht</h2></div>
+      <div class="rail">{related.map((x) => <ProductCard p={x} />)}</div>
+    </div>
+  </section>
+</Layout>

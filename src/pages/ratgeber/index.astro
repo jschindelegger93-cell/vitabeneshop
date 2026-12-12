@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ratgeber } from '../../lib/content';
+---
+<Layout title="Ratgeber Pflege zu Hause | vitabene Shop" description="Verständliche Ratgeber zu Pflegebett, Sturzvorsorge, Inkontinenz, Spitalsentlassung und Hilfsmitteln – vom Team der vitabene 24-Stunden-Betreuung.">
+  <PageHead crumbs={[{ label: 'Ratgeber' }]} eyebrow="Ratgeber" title="Wissen für die Pflege zu Hause" lead="Antworten auf die Fragen, die Familien uns am häufigsten stellen – ohne Fachchinesisch." />
+  <section class="sec" style="padding-top:2.5rem"><div class="wrap">
+    <div class="grid grid--3">
+      {ratgeber.map((a) => (
+        <a class="acard" href={`/ratgeber/${a.slug}/`}><span class="tag">{a.kategorie}</span><strong>{a.titel}</strong><span>{a.teaser}</span><span class="more">Weiterlesen · {a.lesezeit} Min. →</span></a>
+      ))}
+    </div>
+  </div></section>
+  <CtaBand />
+</Layout>

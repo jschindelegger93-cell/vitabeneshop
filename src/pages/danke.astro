@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { settings as s } from '../lib/content';
+---
+<Layout title="Danke | vitabene Shop" description="Vielen Dank – wir melden uns innerhalb eines Werktags." noMbar>
+  <section class="sec">
+    <div class="wrap center">
+      <span class="avatar" style="margin:0 auto 1.5rem;width:72px;height:72px;background:var(--green)"><Icon name="check" size={36} /></span>
+      <h1 id="d-title">Vielen Dank!</h1>
+      <p class="lead" id="d-text">Ihre Nachricht ist bei uns eingelangt. Wir melden uns innerhalb eines Werktags persönlich bei Ihnen.</p>
+      <p>Dringend? <a href={`tel:${s.telefonLink}`}><b>{s.telefon}</b></a></p>
+      <div class="cta-row" style="justify-content:center;margin-top:1.5rem">
+        <a class="btn btn--primary" href="/">Zur Startseite</a>
+        <a class="btn btn--outline" href="/ratgeber/">Zum Ratgeber</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    if (new URLSearchParams(location.search).get('typ') === 'bestellung') {
+      document.getElementById('d-title')!.textContent = 'Danke für Ihre Bestellung!';
+      document.getElementById('d-text')!.textContent = 'Wir haben Ihre Bestellung erhalten und senden Ihnen in Kürze eine Bestätigung per E-Mail. Die Rechnung liegt der Lieferung bei.';
+    }
+  </script>
+</Layout>

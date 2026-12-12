@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+const crumbs = [{ label: 'Über uns' }];
+---
+<Layout title="Über uns | vitabene Shop" description="Der vitabene Shop kommt vom Team der vitabene 24-Stunden-Betreuung aus Hollenstein an der Ybbs. Kompetenz und Herzlichkeit – auch bei Hilfsmitteln.">
+  <PageHead crumbs={crumbs} eyebrow="Über uns" title="Aus der Betreuung. Für den Alltag." lead="vitabene organisiert 24-Stunden-Betreuung in ganz Österreich. Im Shop finden Sie die Hilfsmittel, die sich dabei jeden Tag bewähren." />
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <h2>Kompetenz und Herzlichkeit</h2>
+        <p>Wer einen Menschen zu Hause betreut, merkt schnell: Oft entscheidet ein kleines Hilfsmittel darüber, ob der Alltag gelingt. Ein Haltegriff an der richtigen Stelle. Ein Bett auf der richtigen Höhe. Ein Rollator, der durch die Küchentür passt.</p>
+        <p>Unsere Betreuungsteams erleben das täglich in Familien in Wien, Nieder- und Oberösterreich, Salzburg und darüber hinaus. Dieses Wissen steckt in jedem Produkt im vitabene Shop.</p>
+        <p>Unser Anspruch: ein gutes Leben in jeder Lebensphase – für Menschen ab 50, die vorsorgen möchten, für pflegebedürftige Menschen und für alle, die sie begleiten.</p>
+        <div class="cta-row">
+          <button class="btn btn--primary" type="button" data-modal>Kostenlose Beratung</button>
+          <a class="btn btn--outline" href="https://vitabene.at" rel="noopener">Zur 24-Stunden-Betreuung</a>
+        </div>
+      </div>
+      <div class="ph ph--wide"><Icon name="users" size={96} /><span class="ph__label">Bildplatz: Geschäftsführung und Team, Hollenstein an der Ybbs</span></div>
+    </div>
+  </section>
+  <section class="sec sec--white">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Unsere Grundsätze</span><h2>Woran Sie uns messen können</h2></div>
+      <div class="grid grid--3">
+        <div class="card"><h3>Nur, was wir selbst empfehlen</h3><p>Pro Bedarf ein bis zwei Produkte, die sich im Betreuungsalltag bewährt haben.</p></div>
+        <div class="card"><h3>Ehrlich statt teuer</h3><p>Wenn die günstigere Lösung reicht, sagen wir das. Wenn Mieten klüger ist als Kaufen, auch.</p></div>
+        <div class="card"><h3>Erreichbar</h3><p>Sie sprechen mit Menschen, die Pflege kennen – am Telefon, per WhatsApp oder E-Mail.</p></div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Layout>

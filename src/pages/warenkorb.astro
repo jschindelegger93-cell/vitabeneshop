@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import { settings as s, iconBody, produkteLite } from '../lib/content';
+const icons = Object.fromEntries([...new Set(produkteLite.map((p) => p.icon)), 'package'].map((i) => [i, iconBody(i)]));
+---
+<Layout title="Warenkorb | vitabene Shop" description="Ihr Warenkorb im vitabene Shop – Kauf auf Rechnung, ohne Kundenkonto." noMbar>
+  <PageHead crumbs={[{ label: 'Warenkorb' }]} title="Ihr Warenkorb" />
+  <section class="sec" style="padding-top:2.5rem">
+    <div class="wrap">
+      <div class="empty" id="c-empty" hidden>
+        <h2>Ihr Warenkorb ist noch leer</h2>
+        <p style="margin-inline:auto">Stöbern Sie im Sortiment oder lassen Sie sich in einer Minute eine Empfehlung geben.</p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn--primary" href="/produkte/">Zum Sortiment</a>
+          <a class="btn btn--outline" href="/finder/">Hilfsmittel-Finder</a>
+        </div>
+      </div>
+      <div class="cart" id="c-full" hidden>
+        <div>
+          <div data-cart-list id="c-list"></div>
+          <div class="card" style="margin-top:2rem">
+            <h2 style="font-size:1.6rem">Bestellung abschließen</h2>
+            <p class="small">Ohne Kundenkonto. Sie bezahlen auf Rechnung nach Erhalt der Ware.</p>
+            <form name="bestellung" method="POST" action="/danke/?typ=bestellung" data-netlify="true" netlify-honeypot="bot-field" id="c-form">
+              <input type="hidden" name="form-name" value="bestellung" />
+              <p hidden><label>Nicht ausfüllen: <input name="bot-field" /></label></p>
+              <textarea name="warenkorb" id="c-text" hidden></textarea>
+              <input type="hidden" name="summe" id="c-sumfield" />
+              <div class="row2">
+                <div class="field"><label for="c-vn">Vorname *</label><input id="c-vn" name="vorname" autocomplete="given-name" required /></div>
+                <div class="field"><label for="c-nn">Nachname *</label><input id="c-nn" name="nachname" autocomplete="family-name" required /></div>
+              </div>
+              <div class="field"><label for="c-str">Straße und Hausnummer *</label><input id="c-str" name="strasse" autocomplete="street-address" required /></div>
+              <div class="row2">
+                <div class="field"><label for="c-plz">PLZ *</label><input id="c-plz" name="plz" inputmode="numeric" autocomplete="postal-code" required /></div>
+                <div class="field"><label for="c-ort">Ort *</label><input id="c-ort" name="ort" autocomplete="address-level2" required /></div>
+              </div>
+              <div class="row2">
+                <div class="field"><label for="c-tel">Telefon *</label><input id="c-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+                <div class="field"><label for="c-mail">E-Mail *</label><input id="c-mail" name="email" type="email" autocomplete="email" required /></div>
+              </div>
+              <div class="field"><label for="c-note">Anmerkung (optional)</label><textarea id="c-note" name="anmerkung" placeholder="z. B. Lieferung bitte bis Freitag, Stockwerk, Wunschtermin für den Aufbau"></textarea></div>
+              <label class="check"><input type="checkbox" name="agb" required /><span>Ich akzeptiere die AGB und habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen. *</span></label>
+              <button class="btn btn--primary btn--block" type="submit"><Icon name="lock" size={20} />Zahlungspflichtig bestellen</button>
+              <p class="small" style="margin-top:.75rem">Vorschau-Version: Es wird keine echte Bestellung ausgelöst.</p>
+            </form>
+          </div>
+        </div>
+        <aside class="sum" aria-label="Zusammenfassung">
+          <h2 style="font-size:1.4rem">Zusammenfassung</h2>
+          <p class="small" id="c-free" style="margin:0"></p>
+          <div class="progress"><i id="c-bar"></i></div>
+          <dl>
+            <dt>Zwischensumme</dt><dd id="c-sub"></dd>
+            <dt>Versand</dt><dd id="c-ship"></dd>
+            <dt id="c-rent-l" hidden>Miete pro Monat</dt><dd id="c-rent" hidden></dd>
+            <dt class="total">Gesamt</dt><dd class="total" id="c-total"></dd>
+          </dl>
+          <p class="small">Alle Preise inkl. USt. Mietartikel werden monatlich verrechnet; den verbindlichen Mietpreis bestätigen wir im Angebot.</p>
+          <ul class="checks" style="margin-top:1rem;font-size:.95rem">
+            <li><Icon name="check" size={20} />Kauf auf Rechnung</li>
+            <li><Icon name="check" size={20} />14 Tage Rückgaberecht</li>
+            <li><Icon name="check" size={20} />Fragen? {s.telefon}</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="c-icons" set:html={JSON.stringify(icons)} />
+  <script type="application/json" id="c-cfg" set:html={JSON.stringify({ frei: s.versandfreiAb, versand: s.versandkosten })} />
+  <script>
+    import { cart, track } from '../scripts/main.ts';
+    const icons = JSON.parse(document.getElementById('c-icons')!.textContent!);
+    const cfg = JSON.parse(document.getElementById('c-cfg')!.textContent!);
+    const eur = (n: number) => '€ ' + n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const modeLabel: Record<string, string> = { kauf: 'Kauf', miete: 'Miete / Monat', abo: 'Abo, alle 4 Wochen' };
+    const list = document.getElementById('c-list')!;
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    function render() {
+      const items = cart.items();
+      document.getElementById('c-empty')!.hidden = items.length > 0;
+      document.getElementById('c-full')!.hidden = items.length === 0;
+      list.innerHTML = items.map((it, i) => `
+        <div class="citem">
+          <span class="citem__ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[it.icon] || icons.package}</svg></span>
+          <div><a href="/produkte/${esc(it.slug)}/">${esc(it.name)}</a><br><span class="small">${modeLabel[it.mode] || 'Kauf'} · ${eur(it.preis)}</span></div>
+          <strong style="color:var(--navy)">${eur(it.preis * it.qty)}</strong>
+          <div class="citem__ctrl">
+            <div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Menge verringern">−</button><output>${it.qty}</output><button type="button" data-i="${i}" data-d="1" aria-label="Menge erhöhen">+</button></div>
+            <button class="rm" type="button" data-rm="${i}">Entfernen</button>
+          </div>
+        </div>`).join('');
+      const buy = items.filter((i) => i.mode !== 'miete').reduce((a, i) => a + i.preis * i.qty, 0);
+      const rent = items.filter((i) => i.mode === 'miete').reduce((a, i) => a + i.preis * i.qty, 0);
+      const ship = buy === 0 || buy >= cfg.frei ? 0 : cfg.versand;
+      document.getElementById('c-sub')!.textContent = eur(buy);
+      document.getElementById('c-ship')!.textContent = ship ? eur(ship) : 'kostenlos';
+      document.getElementById('c-total')!.textContent = eur(buy + ship);
+      document.getElementById('c-rent')!.textContent = eur(rent);
+      document.getElementById('c-rent')!.hidden = document.getElementById('c-rent-l')!.hidden = rent === 0;
+      const rest = cfg.frei - buy;
+      document.getElementById('c-free')!.textContent = rest > 0 && buy > 0 ? `Noch ${eur(rest)} bis zur kostenlosen Lieferung` : 'Sie erhalten kostenlose Lieferung.';
+      document.getElementById('c-bar')!.style.width = Math.min(100, (buy / cfg.frei) * 100 || (rent ? 100 : 0)) + '%';
+      (document.getElementById('c-text') as HTMLTextAreaElement).value = items.map((i) => `${i.qty} × ${i.name} (${modeLabel[i.mode]}) – ${eur(i.preis * i.qty)}`).join('\n');
+      (document.getElementById('c-sumfield') as HTMLInputElement).value = eur(buy + ship) + (rent ? ` + ${eur(rent)} Miete/Monat` : '');
+    }
+    list.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const items = cart.items();
+      if (t.dataset.rm) items.splice(Number(t.dataset.rm), 1);
+      else if (t.dataset.i) {
+        const it = items[Number(t.dataset.i)];
+        it.qty += Number(t.dataset.d);
+        if (it.qty < 1) items.splice(Number(t.dataset.i), 1);
+      } else return;
+      cart.save(items);
+      render();
+    });
+    const form = document.getElementById('c-form') as HTMLFormElement;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      try {
+        await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form) as any).toString() });
+      } catch {}
+      track('purchase', { value: (document.getElementById('c-sumfield') as HTMLInputElement).value });
+      cart.save([]);
+      location.href = '/danke/?typ=bestellung';
+    });
+    render();
+    track('view_cart');
+  </script>
+</Layout>

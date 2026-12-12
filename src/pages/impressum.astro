@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import { settings as s } from '../lib/content';
+---
+<Layout title="Impressum | vitabene Shop" description="Impressum des vitabene Shops.">
+  <PageHead crumbs={[{ label: 'Impressum' }]} title="Impressum" />
+  <section class="sec" style="padding-top:2.5rem"><div class="wrap prose">
+    <div class="note"><span><b>[PLATZHALTER]</b> Dieser Text ist eine Struktur für die Vorschau und ersetzt keine rechtlich geprüfte Fassung. Vor Go-live durch die finalen Texte ersetzen.</span></div>
+    <h2>Medieninhaber</h2><p>[Firmenwortlaut laut Firmenbuch]<br />[Straße, PLZ] {s.ort}<br />Telefon: {s.telefon}<br />E-Mail: {s.email}</p><h2>Unternehmensdaten</h2><p>Firmenbuchnummer: [PLATZHALTER]<br />UID-Nummer: [PLATZHALTER]<br />Gewerbebehörde: [PLATZHALTER]<br />Geschäftsführung: [PLATZHALTER]</p><h2>Online-Streitbeilegung</h2><p>[PLATZHALTER: Hinweis auf die Schlichtungsstelle für Verbrauchergeschäfte]</p>
+  </div></section>
+</Layout>

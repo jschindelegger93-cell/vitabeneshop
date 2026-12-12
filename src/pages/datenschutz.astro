@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import { settings as s } from '../lib/content';
+---
+<Layout title="Datenschutzerklärung | vitabene Shop" description="Datenschutzerklärung des vitabene Shops.">
+  <PageHead crumbs={[{ label: 'Datenschutzerklärung' }]} title="Datenschutzerklärung" />
+  <section class="sec" style="padding-top:2.5rem"><div class="wrap prose">
+    <div class="note"><span><b>[PLATZHALTER]</b> Dieser Text ist eine Struktur für die Vorschau und ersetzt keine rechtlich geprüfte Fassung. Vor Go-live durch die finalen Texte ersetzen.</span></div>
+    <h2>Verantwortlicher</h2><p>[Firmenwortlaut], {s.ort} · {s.email}</p><h2>Welche Daten wir verarbeiten</h2><p>[PLATZHALTER: Bestell- und Kontaktdaten, Zweck, Rechtsgrundlage, Speicherdauer]</p><h2>Formulare und Hosting</h2><p>[PLATZHALTER: Netlify als Hoster und Formular-Dienst, Auftragsverarbeitung]</p><h2>Cookies und Messung</h2><p>[PLATZHALTER: eingesetzte Dienste nach Einwilligung]</p><h2>Ihre Rechte</h2><p>[PLATZHALTER: Auskunft, Berichtigung, Löschung, Widerspruch, Beschwerde bei der Datenschutzbehörde]</p>
+  </div></section>
+</Layout>

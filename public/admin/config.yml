@@ -1,0 +1,105 @@
+# Sveltia CMS – Inhalte des vitabene Shops
+backend:
+  name: github
+  repo: jschindelegger93-cell/vitabeneshop
+  branch: main
+media_folder: public/img
+public_folder: /img
+locale: de
+seo: &seo
+  - { label: SEO-Titel, name: seoTitel, widget: string, required: false, hint: "Max. 60 Zeichen. Muster: Keyword | Nutzen | vitabene" }
+  - { label: Meta-Description, name: seoBeschreibung, widget: text, required: false, hint: "Max. 155 Zeichen, Nutzen + Handlungsaufforderung" }
+collections:
+  - name: produkte
+    label: Produkte
+    label_singular: Produkt
+    folder: src/content/produkte
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    fields:
+      - { label: Name, name: name, widget: string, hint: "Mit 'vitabene' beginnen" }
+      - { label: Kategorie, name: kategorie, widget: select, options: [pflegebetten, mobilitaet, bad, hygiene, transfer, alltag, vital, pakete] }
+      - { label: Icon (Lucide-Name), name: icon, widget: string, hint: "z. B. bed-double – Liste auf lucide.dev/icons" }
+      - { label: Kaufpreis in €, name: preis, widget: number, value_type: float }
+      - { label: Alter Preis in € (Streichpreis), name: preisAlt, widget: number, value_type: float, required: false }
+      - { label: Mietpreis pro Monat in €, name: miete, widget: number, value_type: float, required: false, hint: "Leer lassen, wenn nicht mietbar" }
+      - { label: Im Abo erhältlich (−10 %), name: abo, widget: boolean, default: false }
+      - { label: Bestseller, name: bestseller, widget: boolean, default: false }
+      - { label: Lieferung inkl. Aufbau, name: montage, widget: boolean, default: false }
+      - { label: Badge, name: badge, widget: string, required: false }
+      - { label: Nutzen-Satz, name: kurz, widget: text }
+      - { label: Für wen geeignet, name: geeignet, widget: text }
+      - { label: Lieferzeit, name: lieferzeit, widget: string, default: "2–3 Werktage" }
+      - { label: Situationen, name: situationen, widget: select, multiple: true, options: [nach-spital, bettlaegerig, sturz, mobil, inkontinenz, angehoerige, vital] }
+      - { label: Vorteile (3 Stück), name: vorteile, widget: list, field: { label: Vorteil, name: v, widget: string } }
+      - label: Ausstattung & Daten
+        name: ausstattung
+        widget: list
+        fields:
+          - { label: Bezeichnung, name: label, widget: string }
+          - { label: Wert, name: wert, widget: string }
+      - *seo
+      - { label: Beschreibung, name: body, widget: markdown }
+  - name: ratgeber
+    label: Ratgeber
+    label_singular: Artikel
+    folder: src/content/ratgeber
+    create: true
+    identifier_field: titel
+    fields:
+      - { label: Titel, name: titel, widget: string }
+      - { label: Rubrik, name: kategorie, widget: string }
+      - { label: Passende Shop-Kategorien, name: kategorien, widget: select, multiple: true, options: [pflegebetten, mobilitaet, bad, hygiene, transfer, alltag, vital, pakete] }
+      - { label: Veröffentlicht am, name: datum, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { label: Zuletzt aktualisiert, name: aktualisiert, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { label: Lesezeit in Minuten, name: lesezeit, widget: number }
+      - { label: Teaser / Meta-Description, name: teaser, widget: text, hint: "Max. 155 Zeichen" }
+      - { label: Kurzantwort (2–3 Sätze, für Google & KI-Suche), name: antwort, widget: text }
+      - { label: Empfohlene Produkte (Dateinamen), name: produkte, widget: list, field: { label: Produkt, name: p, widget: string } }
+      - label: FAQ
+        name: faq
+        widget: list
+        fields:
+          - { label: Frage, name: q, widget: string }
+          - { label: Antwort, name: a, widget: text }
+      - { label: Inhalt, name: body, widget: markdown }
+  - name: einstellungen
+    label: Einstellungen
+    files:
+      - name: settings
+        label: Firmendaten & Announcement Bar
+        file: src/data/settings.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Claim, name: claim, widget: string }
+          - { label: Telefon (Anzeige), name: telefon, widget: string }
+          - { label: Telefon (Link, ohne Leerzeichen), name: telefonLink, widget: string }
+          - { label: Telefon 2, name: telefon2, widget: string }
+          - { label: WhatsApp-Nummer (nur Ziffern), name: whatsapp, widget: string }
+          - { label: E-Mail, name: email, widget: string }
+          - { label: Ort, name: ort, widget: string }
+          - { label: Region, name: region, widget: string }
+          - { label: Land (Kürzel), name: land, widget: string }
+          - { label: Erreichbarkeit, name: zeiten, widget: string }
+          - { label: Liefergebiet, name: liefergebiet, widget: string }
+          - { label: Versandkostenfrei ab €, name: versandfreiAb, widget: number, value_type: float }
+          - { label: Versandkosten €, name: versandkosten, widget: number, value_type: float }
+          - label: Announcement Bar
+            name: announcements
+            widget: list
+            fields:
+              - { label: Text, name: text, widget: string }
+              - { label: Link, name: link, widget: string }
+      - name: faq
+        label: Fragen & Antworten
+        file: src/data/faq.json
+        fields:
+          - label: Einträge
+            name: items
+            widget: list
+            root: true
+            fields:
+              - { label: Thema, name: thema, widget: string }
+              - { label: Frage, name: q, widget: string }
+              - { label: Antwort, name: a, widget: text }

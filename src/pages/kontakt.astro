@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import { settings as s } from '../lib/content';
+---
+<Layout title="Kontakt | vitabene Shop" description="Fragen zu Pflegehilfsmitteln, Lieferung oder Miete? Rufen Sie uns an oder schreiben Sie uns – wir antworten innerhalb eines Werktags.">
+  <PageHead crumbs={[{ label: 'Kontakt' }]} eyebrow="Kontakt" title="Wir sind für Sie da" lead="Antwort innerhalb eines Werktags – am Telefon meist sofort." />
+  <section class="sec" style="padding-top:2.5rem">
+    <div class="wrap split" style="align-items:start">
+      <div class="card">
+        <form name="kontakt" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="kontakt" />
+          <p hidden><label>Nicht ausfüllen: <input name="bot-field" /></label></p>
+          <div class="field"><label for="k-name">Name *</label><input id="k-name" name="name" autocomplete="name" required /></div>
+          <div class="row2">
+            <div class="field"><label for="k-tel">Telefon</label><input id="k-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" /></div>
+            <div class="field"><label for="k-mail">E-Mail *</label><input id="k-mail" name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="field"><label for="k-msg">Ihre Nachricht *</label><textarea id="k-msg" name="nachricht" required></textarea></div>
+          <label class="check"><input type="checkbox" name="datenschutz" required /><span>Ich stimme der Verarbeitung meiner Angaben laut <a href="/datenschutz/">Datenschutzerklärung</a> zu. *</span></label>
+          <button class="btn btn--primary" type="submit" data-track="generate_lead">Nachricht senden<Icon name="arrow-right" size={20} /></button>
+        </form>
+      </div>
+      <div class="args">
+        <div class="tile" style="align-items:center"><span class="ic-box"><Icon name="phone" /></span><span><strong>Telefon</strong><a href={`tel:${s.telefonLink}`} data-track="phone_click">{s.telefon}</a> · {s.telefon2}</span></div>
+        <a class="tile" style="align-items:center" href={`https://wa.me/${s.whatsapp}`} rel="noopener" data-track="whatsapp_click"><span class="ic-box"><Icon name="message-circle" /></span><span><strong>WhatsApp</strong>Schreiben Sie uns direkt</span></a>
+        <div class="tile" style="align-items:center"><span class="ic-box"><Icon name="mail" /></span><span><strong>E-Mail</strong><a href={`mailto:${s.email}`}>{s.email}</a></span></div>
+        <div class="tile" style="align-items:center"><span class="ic-box"><Icon name="clock" /></span><span><strong>Erreichbarkeit</strong>{s.zeiten}</span></div>
+        <div class="tile" style="align-items:center"><span class="ic-box"><Icon name="map-pin" /></span><span><strong>Standort</strong>{s.ort}, {s.region}</span></div>
+      </div>
+    </div>
+  </section>
+</Layout>

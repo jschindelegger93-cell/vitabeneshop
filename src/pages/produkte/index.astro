@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { produkte, kategorien, situationen } from '../../lib/content';
+import { crumbSchema } from '../../lib/schema';
+const crumbs = [{ label: 'Alle Produkte' }];
+---
+<Layout title="Alle Pflegehilfsmittel | vitabene Shop" description="Pflegebetten, Rollatoren, Bad-Hilfen, Inkontinenzprodukte und mehr – nach Situation filtern, kaufen oder mieten." schema={[crumbSchema(Astro.site, crumbs)]}>
+  <PageHead crumbs={crumbs} eyebrow="Sortiment" title="Alle Produkte" lead={`${produkte.length} bewährte Hilfsmittel – filtern Sie nach Bereich oder Ihrer Situation.`} />
+  <section class="sec" style="padding-top:2rem">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Kategorie">
+        <button class="chip" type="button" data-f="kat" data-v="" aria-pressed="true">Alle</button>
+        {kategorien.map((k) => <button class="chip" type="button" data-f="kat" data-v={k.slug} aria-pressed="false"><Icon name={k.icon} size={18} />{k.name}</button>)}
+      </div>
+      <div class="toolbar">
+        <div class="filters" style="margin:0">
+          <label class="small" for="f-sit" style="align-self:center">Situation</label>
+          <select id="f-sit" class="chip" data-f="situation">
+            <option value="">Alle Situationen</option>
+            {situationen.map((x) => <option value={x.slug}>{x.name}</option>)}
+          </select>
+          <button class="chip" type="button" data-f="miete" data-v="1" aria-pressed="false">Nur Mietbares</button>
+        </div>
+        <div class="filters" style="margin:0">
+          <label class="small" for="f-sort" style="align-self:center">Sortierung</label>
+          <select id="f-sort" class="chip">
+            <option value="">Empfohlen</option>
+            <option value="auf">Preis aufsteigend</option>
+            <option value="ab">Preis absteigend</option>
+          </select>
+        </div>
+      </div>
+      <p class="small" id="f-count" aria-live="polite"></p>
+      <div class="grid grid--4" id="plist">{produkte.map((p) => <ProductCard p={p} />)}</div>
+      <div class="empty" id="f-empty" hidden>
+        <h2>Keine Treffer mit diesen Filtern</h2>
+        <p style="margin-inline:auto">Setzen Sie die Filter zurück oder lassen Sie sich beraten.</p>
+        <div class="cta-row" style="justify-content:center">
+          <button class="btn btn--outline" type="button" id="f-reset">Filter zurücksetzen</button>
+          <a class="btn btn--primary" href="/finder/">Zum Hilfsmittel-Finder</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+  <script>
+    const list = document.getElementById('plist')!;
+    const cards = [...list.querySelectorAll<HTMLElement>('[data-card]')];
+    const orig = cards.slice();
+    const q = new URLSearchParams(location.search);
+    const state: Record<string, string> = { kat: q.get('kat') || '', situation: q.get('situation') || '', miete: q.get('miete') || '', sort: q.get('sort') || '' };
+    const sit = document.getElementById('f-sit') as HTMLSelectElement;
+    const sort = document.getElementById('f-sort') as HTMLSelectElement;
+    function apply(push = true) {
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = (!state.kat || c.dataset.kat === state.kat) && (!state.situation || c.dataset.sit!.split(' ').includes(state.situation)) && (!state.miete || c.dataset.miete === '1');
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      const arr = state.sort ? cards.slice().sort((a, b) => (Number(a.dataset.preis) - Number(b.dataset.preis)) * (state.sort === 'auf' ? 1 : -1)) : orig;
+      arr.forEach((c) => list.appendChild(c));
+      document.querySelectorAll<HTMLElement>('button[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(state[b.dataset.f!] === b.dataset.v)));
+      sit.value = state.situation; sort.value = state.sort;
+      document.getElementById('f-count')!.textContent = `${n} Produkt${n === 1 ? '' : 'e'}`;
+      document.getElementById('f-empty')!.hidden = n > 0;
+      if (push) {
+        const p = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
+        history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
+        (window as any).vbTrack?.('filter_use', state);
+      }
+    }
+    document.querySelectorAll<HTMLElement>('button[data-f]').forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.f!;
+      state[f] = f === 'miete' ? (state.miete ? '' : '1') : b.dataset.v!;
+      apply();
+    }));
+    sit.addEventListener('change', () => { state.situation = sit.value; apply(); });
+    sort.addEventListener('change', () => { state.sort = sort.value; apply(); });
+    document.getElementById('f-reset')!.addEventListener('click', () => { Object.keys(state).forEach((k) => (state[k] = '')); apply(); });
+    apply(false);
+  </script>
+</Layout>

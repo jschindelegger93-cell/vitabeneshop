@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ratgeber, produkte } from '../../lib/content';
+import { crumbSchema, faqSchema } from '../../lib/schema';
+export function getStaticPaths() {
+  return ratgeber.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const crumbs = [{ label: 'Ratgeber', href: '/ratgeber/' }, { label: a.titel }];
+const empf = (a.produkte || []).map((s: string) => produkte.find((p) => p.slug === s)).filter(Boolean);
+const fmt = (d: string) => new Date(d).toLocaleDateString('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+const article = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: a.titel, description: a.teaser,
+  datePublished: a.datum, dateModified: a.aktualisiert || a.datum,
+  author: { '@type': 'Organization', name: 'vitabene' }, publisher: { '@type': 'Organization', name: 'vitabene' },
+};
+const weitere = ratgeber.filter((x) => x.slug !== a.slug).slice(0, 3);
+---
+<Layout title={`${a.titel} | vitabene Ratgeber`.slice(0, 70)} description={a.teaser} schema={[article, crumbSchema(Astro.site, crumbs), ...(a.faq ? [faqSchema(a.faq)] : [])]}>
+  <PageHead crumbs={crumbs} eyebrow={a.kategorie} title={a.titel}>
+    <p class="small">Von der vitabene-Redaktion · Zuletzt aktualisiert am {fmt(a.aktualisiert || a.datum)} · {a.lesezeit} Min. Lesezeit</p>
+  </PageHead>
+  <section class="sec" style="padding-top:2.5rem">
+    <div class="wrap">
+      <article class="prose" style="margin-inline:auto">
+        <div class="answer"><p><b>Kurz gesagt:</b> {a.antwort}</p></div>
+        <a.Content />
+        <p class="small" style="margin-top:2rem">Dieser Ratgeber ersetzt keine ärztliche oder pflegefachliche Beratung. Angaben zu Zuschüssen ohne Gewähr – maßgeblich sind die Auskünfte Ihres Versicherungsträgers.</p>
+      </article>
+      {a.faq && <div style="margin-top:3rem"><h2 class="center">Häufige Fragen</h2><Faq items={a.faq} /></div>}
+      {empf.length > 0 && <div style="margin-top:4rem"><h2>Passende Hilfsmittel</h2><div class="rail">{empf.map((p: any) => <ProductCard p={p} />)}</div></div>}
+      <div style="margin-top:4rem"><h2>Weitere Ratgeber</h2><div class="grid grid--3">
+        {weitere.map((x) => <a class="acard" href={`/ratgeber/${x.slug}/`}><span class="tag">{x.kategorie}</span><strong>{x.titel}</strong><span class="more">Weiterlesen →</span></a>)}
+      </div></div>
+    </div>
+  </section>
+  <CtaBand />
+</Layout>

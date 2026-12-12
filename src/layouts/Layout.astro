@@ -1,0 +1,312 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { settings as s, kategorien } from '../lib/content';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  noMbar?: boolean;
+}
+const { title, description, schema = [], noMbar = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/produkte/', label: 'Alle Produkte' },
+  { href: '/pflegebett-mieten/', label: 'Pflegebett mieten' },
+  { href: '/finder/', label: 'Hilfsmittel-Finder' },
+  { href: '/ratgeber/', label: 'Ratgeber' },
+  { href: '/ueber-uns/', label: 'Über uns' },
+];
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'OnlineStore',
+  name: 'vitabene Shop',
+  url: Astro.site?.href,
+  telephone: s.telefon,
+  email: s.email,
+  address: { '@type': 'PostalAddress', addressLocality: s.ort, addressRegion: s.region, addressCountry: s.land },
+  areaServed: ['AT', 'DE', 'CH'],
+};
+const wa = `https://wa.me/${s.whatsapp}`;
+---
+
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- KLICKDUMMY: BEI GO-LIVE ENTFERNEN -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#192B6B" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_AT" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {[org, ...schema].map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    <!-- GTM-Snippet hier einsetzen (erst nach Cookie-Einwilligung laden) -->
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+    <div class="announce" id="announce" hidden>
+      <div class="wrap announce__in">
+        <div class="announce__msgs" aria-live="off">
+          {
+            s.announcements.map((a, i) => (
+              <a class={`announce__msg ${i === 0 ? 'is-active' : ''}`} href={a.link} data-track="announcement_click">
+                <Icon name={['truck', 'bed-double', 'phone'][i % 3]} size={16} />
+                <span>{a.text}</span>
+              </a>
+            ))
+          }
+        </div>
+        <span class="announce__right">{s.zeiten} · {s.liefergebiet}</span>
+        <button class="announce__x" type="button" aria-label="Hinweisleiste schließen" data-announce-close>
+          <Icon name="x" size={16} />
+        </button>
+      </div>
+    </div>
+
+    <header class="header" id="header">
+      <div class="wrap header__in">
+        <a class="logo" href="/" aria-label="vitabene Shop – zur Startseite">
+          <img src="/img/vitabene-logo.png" alt="vitabene" width="76" height="44" style="height:44px;width:auto" />
+          <span class="logo__shop">Shop</span>
+        </a>
+        <nav class="nav" aria-label="Hauptnavigation">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <a class="header__tel" href={`tel:${s.telefonLink}`} data-track="phone_click"><Icon name="phone" size={18} />{s.telefon}</a>
+          <button class="btn btn--primary btn--sm header__cta" type="button" data-modal data-track="cta_click" data-pos="header">Kostenlose Beratung</button>
+          <a class="iconbtn" href="/warenkorb/" aria-label="Warenkorb">
+            <Icon name="shopping-bag" size={22} />
+            <span class="cart-count" data-cart-count hidden>0</span>
+          </a>
+          <button class="iconbtn burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mmenu" data-menu-open>
+            <Icon name="menu" size={22} />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menü">
+      <div class="mmenu__top">
+        <img src="/img/vitabene-logo.png" alt="vitabene" width="76" height="44" style="height:40px;width:auto" />
+        <button class="iconbtn" type="button" aria-label="Menü schließen" data-menu-close><Icon name="x" size={22} /></button>
+      </div>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}<Icon name="arrow-right" size={20} /></a></li>)}
+        <li><a href="/faq/">Fragen & Antworten<Icon name="arrow-right" size={20} /></a></li>
+        <li><a href="/kontakt/">Kontakt<Icon name="arrow-right" size={20} /></a></li>
+      </ul>
+      <div class="mmenu__foot">
+        <a class="btn btn--outline" href={`tel:${s.telefonLink}`} data-track="phone_click"><Icon name="phone" size={20} />{s.telefon}</a>
+        <button class="btn btn--primary" type="button" data-modal data-menu-close>Kostenlose Beratung</button>
+      </div>
+    </div>
+
+    <main id="inhalt"><slot /></main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div>
+            <a class="logo" href="/" aria-label="vitabene Shop"><span class="logo__vita">vita</span><span class="logo__bene">bene</span></a>
+            <p style="margin-top:1rem">{s.claim}. Vom Team der vitabene 24-Stunden-Betreuung.</p>
+            <ul>
+              <li><a href={`tel:${s.telefonLink}`} data-track="phone_click">{s.telefon}</a></li>
+              <li><a href={`mailto:${s.email}`}>{s.email}</a></li>
+              <li>{s.ort}, {s.region}</li>
+              <li>{s.zeiten}</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Sortiment</h3>
+            <ul>{kategorien.map((k) => <li><a href={`/kategorie/${k.slug}/`}>{k.name}</a></li>)}</ul>
+          </div>
+          <div>
+            <h3>Service</h3>
+            <ul>
+              <li><a href="/pflegebett-mieten/">Pflegebett mieten</a></li>
+              <li><a href="/finder/">Hilfsmittel-Finder</a></li>
+              <li><a href="/faq/">Fragen & Antworten</a></li>
+              <li><a href="/ratgeber/">Ratgeber</a></li>
+              <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Unternehmen</h3>
+            <ul>
+              <li><a href="/ueber-uns/">Über uns</a></li>
+              <li><a href="https://vitabene.at" rel="noopener">24-Stunden-Betreuung</a></li>
+              <li><a href="/impressum/">Impressum</a></li>
+              <li><a href="/datenschutz/">Datenschutz</a></li>
+              <li><a href="#" data-cookie-open>Cookie-Einstellungen</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>© {new Date().getFullYear()} vitabene. Alle Preise inkl. USt., zzgl. Versand.</span>
+          <span>Vorschau-Version – Bestellungen werden nicht ausgeführt.</span>
+        </div>
+      </div>
+    </footer>
+
+    {
+      !noMbar && (
+        <div class="mbar" id="mbar">
+          <a href={`tel:${s.telefonLink}`} data-track="phone_click"><Icon name="phone" size={20} />Anrufen</a>
+          <a href={wa} rel="noopener" data-track="whatsapp_click"><Icon name="message-circle" size={20} />WhatsApp</a>
+          <button type="button" data-modal data-track="cta_click" data-pos="mbar"><Icon name="hand-heart" size={20} />Beratung</button>
+        </div>
+      )
+    }
+
+    <!-- Beratungs-Modal -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__bg" data-modal-close></div>
+      <form class="modal__box" name="beratung" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field" id="modal-form" novalidate>
+        <input type="hidden" name="form-name" value="beratung" />
+        <input type="hidden" name="produkt" id="m-produkt" />
+        <input type="hidden" name="seite" value={path} />
+        <p hidden><label>Nicht ausfüllen: <input name="bot-field" /></label></p>
+        <div class="modal__head">
+          <span class="float__ic"><Icon name="hand-heart" /></span>
+          <div>
+            <h2 id="modal-title">Kostenlose Beratung</h2>
+            <p>Unverbindlich · Antwort innerhalb eines Werktags</p>
+          </div>
+          <button class="iconbtn modal__x" type="button" aria-label="Schließen" data-modal-close><Icon name="x" size={20} /></button>
+        </div>
+        <div class="modal__prog" id="m-prog">
+          <div><span id="m-stepname">Für wen?</span><span id="m-stepnum">Schritt 1 von 5</span></div>
+          <div class="progress"><i id="m-bar"></i></div>
+        </div>
+        <div class="modal__body">
+          <fieldset class="mstep" data-step="1" data-name="Für wen?" style="border:0;padding:0;margin:0">
+            <legend><h3>Für wen suchen Sie eine Lösung?</h3></legend>
+            <p class="small">Damit wir die Beratung auf Ihre Situation abstimmen können.</p>
+            <div class="choices">
+              {
+                [
+                  ['selbst', 'user', 'Für mich selbst', 'Ich möchte selbstständig bleiben'],
+                  ['angehoerige', 'users', 'Für Angehörige', 'Eltern, Partner oder Verwandte'],
+                  ['profi', 'stethoscope', 'Beruflich', 'Pflege, Betreuung oder Einrichtung'],
+                ].map(([v, ic, t, sub]) => (
+                  <div class="choice">
+                    <input type="radio" name="fuer-wen" id={`fw-${v}`} value={t} data-auto />
+                    <label for={`fw-${v}`}><Icon name={ic} /><b>{t}</b>{sub}</label>
+                  </div>
+                ))
+              }
+            </div>
+          </fieldset>
+          <fieldset class="mstep" data-step="2" data-name="Thema" hidden style="border:0;padding:0;margin:0">
+            <legend><h3>Worum geht es?</h3></legend>
+            <p class="small">Mehrfachauswahl möglich.</p>
+            <div class="choices">
+              {
+                kategorien.filter((k) => k.slug !== 'pakete').map((k) => (
+                  <div class="choice">
+                    <input type="checkbox" name="thema" id={`th-${k.slug}`} value={k.name} />
+                    <label for={`th-${k.slug}`}><Icon name={k.icon} /><b>{k.name}</b></label>
+                  </div>
+                ))
+              }
+            </div>
+          </fieldset>
+          <fieldset class="mstep" data-step="3" data-name="Kaufen oder mieten" hidden style="border:0;padding:0;margin:0">
+            <legend><h3>Kaufen oder mieten – und ab wann?</h3></legend>
+            <div class="choices" style="margin-bottom:1.25rem">
+              {
+                ['Kaufen', 'Mieten', 'Weiß ich noch nicht'].map((v, i) => (
+                  <div class="choice">
+                    <input type="radio" name="variante" id={`va-${i}`} value={v} />
+                    <label for={`va-${i}`}><b>{v}</b></label>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="choices">
+              {
+                ['Sofort', 'In 1–2 Wochen', 'Später / zur Vorsorge'].map((v, i) => (
+                  <div class="choice">
+                    <input type="radio" name="zeitpunkt" id={`ze-${i}`} value={v} />
+                    <label for={`ze-${i}`}><b>{v}</b></label>
+                  </div>
+                ))
+              }
+            </div>
+          </fieldset>
+          <div class="mstep" data-step="4" data-name="Situation" hidden>
+            <h3>Wo und in welcher Situation?</h3>
+            <div class="field"><label for="m-plz">PLZ und Ort</label><input id="m-plz" name="plz-ort" autocomplete="postal-code" placeholder="z. B. 3300 Amstetten" /></div>
+            <div class="field"><label for="m-sit">Ihre Situation (optional)</label><textarea id="m-sit" name="situation" placeholder="z. B. Mein Vater kommt nächste Woche aus dem Spital …"></textarea></div>
+          </div>
+          <div class="mstep" data-step="5" data-name="Kontakt" hidden>
+            <h3>Wie erreichen wir Sie?</h3>
+            <div class="row2">
+              <div class="field"><label for="m-name">Name *</label><input id="m-name" name="name" autocomplete="name" required /></div>
+              <div class="field"><label for="m-tel">Telefon *</label><input id="m-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+            </div>
+            <div class="field"><label for="m-mail">E-Mail (optional)</label><input id="m-mail" name="email" type="email" autocomplete="email" /></div>
+            <div class="field">
+              <label for="m-weg">Bevorzugter Kontaktweg</label>
+              <select id="m-weg" name="kontaktweg"><option>Rückruf</option><option>WhatsApp</option><option>E-Mail</option></select>
+            </div>
+            <label class="check"><input type="checkbox" name="datenschutz" required /><span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. <a href="/datenschutz/">Datenschutz</a></span></label>
+            <p class="err" id="m-err" role="alert" aria-live="polite"></p>
+          </div>
+          <div class="mstep" data-step="6" data-name="Danke" hidden>
+            <div class="center" style="padding:1.5rem 0">
+              <span class="avatar" style="margin:0 auto 1rem;width:64px;height:64px;background:var(--green)"><Icon name="check" size={32} /></span>
+              <h3>Danke – wir melden uns persönlich.</h3>
+              <p>Sie hören innerhalb eines Werktags von uns. Für Dringendes erreichen Sie uns direkt:</p>
+              <a class="btn btn--outline" href={`tel:${s.telefonLink}`}><Icon name="phone" size={20} />{s.telefon}</a>
+            </div>
+          </div>
+        </div>
+        <div class="modal__foot" id="m-foot">
+          <span class="small"><Icon name="lock" size={16} />SSL-verschlüsselt · DSGVO</span>
+          <button class="btn btn--ghost btn--sm" type="button" id="m-back" hidden>Zurück</button>
+          <button class="btn btn--primary btn--sm" type="button" id="m-next" disabled>Weiter<Icon name="arrow-right" size={18} /></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><Icon name="check" size={20} /><span id="toast-text"></span><a href="/warenkorb/">Zum Warenkorb</a></div>
+
+    <div class="cookie" id="cookie" hidden role="dialog" aria-label="Cookie-Einstellungen">
+      <strong style="color:var(--navy)">Cookies</strong>
+      <p style="margin:.25rem 0 0">Wir verwenden notwendige Cookies. Mit Ihrer Zustimmung messen wir zusätzlich anonym, wie der Shop genutzt wird.</p>
+      <div class="cta-row">
+        <button class="btn btn--ghost btn--sm" type="button" data-cookie="necessary">Nur notwendige</button>
+        <button class="btn btn--navy btn--sm" type="button" data-cookie="all">Alle akzeptieren</button>
+      </div>
+    </div>
+
+    <div class="tlog" id="tlog" hidden>
+      <ul class="tlog__list" id="tlog-list" hidden></ul>
+      <button class="tlog__pill" type="button" id="tlog-pill" aria-expanded="false">Tracking-Log <b id="tlog-n">0</b></button>
+    </div>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { produkte, faq, euro } from '../lib/content';
+import { crumbSchema, faqSchema } from '../lib/schema';
+const betten = produkte.filter((p) => p.kategorie === 'pflegebetten');
+const mietbar = produkte.filter((p) => p.miete).sort((a, b) => b.miete - a.miete);
+const bett = produkte.find((p) => p.slug === 'pflegebett-komfort')!;
+const mfaq = [
+  { q: 'Wie schnell kann ein Mietbett geliefert werden?', a: 'In der Regel innerhalb von 2–3 Werktagen. Steht eine Spitalsentlassung bevor, rufen Sie uns bitte an – oft geht es schneller.' },
+  { q: 'Was ist im Mietpreis enthalten?', a: 'Lieferung, Aufbau im Wohnraum, Einschulung, Service während der Mietdauer und die Abholung am Ende. Die Matratze wählen Sie nach Bedarf dazu.' },
+  { q: 'Wie lange muss ich mindestens mieten?', a: 'Die Mindestmietdauer beträgt einen Monat. Danach können Sie monatlich kündigen.' },
+  ...faq.filter((f) => f.thema === 'Mieten').slice(1),
+  { q: 'In welchem Gebiet liefern Sie Mietbetten?', a: 'Mietbetten liefern und montieren wir mit unserem Fachpartner im Mostviertel und im Umkreis von rund 120 km um Amstetten. Weitere Regionen auf Anfrage.' },
+];
+const crumbs = [{ label: 'Pflegebett mieten' }];
+---
+<Layout title="Pflegebett mieten ab € 65/Monat | vitabene Shop" description="Pflegebett mieten statt kaufen: ab € 65 pro Monat, in 2–3 Werktagen geliefert und aufgebaut, monatlich kündbar. Jetzt kostenlos beraten lassen." schema={[crumbSchema(Astro.site, crumbs), faqSchema(mfaq)]}>
+  <PageHead crumbs={crumbs} eyebrow="Vermietung" title="Pflegebett mieten – schnell, flexibel, fair" lead={`Ein Pflegebett können Sie bei vitabene ab ${euro(bett.miete)} pro Monat mieten. Wir liefern in 2–3 Werktagen, bauen im Wohnraum auf und holen das Bett wieder ab, wenn Sie es nicht mehr brauchen.`}>
+    <div class="cta-row" style="margin-top:1.5rem">
+      <button class="btn btn--primary" type="button" data-modal data-produkt="Pflegebett" data-variante="Mieten" data-track="cta_click" data-pos="miete-hero">Mietanfrage starten<Icon name="arrow-right" size={20} /></button>
+      <a class="btn btn--outline" href="#vergleich">Kaufen oder mieten?</a>
+    </div>
+  </PageHead>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Ablauf</span><h2>Von der Anfrage bis zur Abholung</h2></div>
+      <ol class="steps">
+        <li><h3>Anfragen</h3><p>Online oder telefonisch. Wir klären Bedarf, Platz und Liefertermin.</p><em>Antwort innerhalb eines Werktags</em></li>
+        <li><h3>Lieferung & Aufbau</h3><p>Unser Fachpartner bringt das Bett in den Wohnraum und baut es auf.</p><em>2–3 Werktage</em></li>
+        <li><h3>Einschulung</h3><p>Wir zeigen Ihnen und der Betreuungskraft jede Funktion.</p><em>ca. 15 Minuten</em></li>
+        <li><h3>Abholung</h3><p>Wird das Bett nicht mehr gebraucht, genügt ein Anruf.</p><em>monatlich kündbar</em></li>
+      </ol>
+    </div>
+  </section>
+  <section class="sec sec--white" id="vergleich">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Vergleich</span><h2>Kaufen oder mieten?</h2><p>Als Faustregel gilt: Ab etwa einem Jahr Nutzungsdauer ist der Kauf günstiger.</p></div>
+      <div class="prose" style="max-width:none">
+        <table>
+          <thead><tr><th></th><th>Mieten</th><th>Kaufen</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Kosten (Pflegebett Komfort)</th><td>ab {euro(bett.miete)} / Monat*</td><td>{euro(bett.preis)} einmalig</td></tr>
+            <tr><th scope="row">Ideal für</th><td>Übergangspflege, unklare Dauer</td><td>dauerhafte Pflege zu Hause</td></tr>
+            <tr><th scope="row">Lieferung & Aufbau</th><td>inklusive</td><td>inklusive</td></tr>
+            <tr><th scope="row">Service & Reparatur</th><td>inklusive</td><td>auf Wunsch</td></tr>
+            <tr><th scope="row">Am Ende</th><td>Abholung inklusive</td><td>Bett bleibt bei Ihnen</td></tr>
+            <tr><th scope="row">Wechsel möglich?</th><td>Miete wird in den ersten 3 Monaten auf den Kauf angerechnet</td><td>–</td></tr>
+          </tbody>
+        </table>
+        <p class="small">* Richtpreise. Den verbindlichen Preis erhalten Sie im persönlichen Angebot.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Unsere Betten</span><h2>Pflegebetten und Zubehör</h2></div>
+      <div class="grid grid--4">{betten.map((p) => <ProductCard p={p} />)}</div>
+      <h2 style="margin-top:4rem">Auch zur Miete erhältlich</h2>
+      <div class="grid grid--4">{mietbar.filter((p) => p.kategorie !== 'pflegebetten').map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+  <section class="sec sec--white">
+    <div class="wrap">
+      <div class="sec-head center"><span class="eyebrow">Fragen zur Miete</span><h2>Das möchten die meisten wissen</h2></div>
+      <Faq items={mfaq} />
+    </div>
+  </section>
+  <CtaBand title="Entlassung aus dem Spital steht bevor?" text="Rufen Sie uns an. Wir kümmern uns darum, dass das Bett rechtzeitig steht." />
+</Layout>

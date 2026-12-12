@@ -1,0 +1,3 @@
+# KLICKDUMMY: BEI GO-LIVE ENTFERNEN und durch "Allow: /" + Sitemap ersetzen
+User-agent: *
+Disallow: /

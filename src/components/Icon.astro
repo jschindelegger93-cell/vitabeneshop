@@ -1,0 +1,18 @@
+---
+import { iconBody } from '../lib/content';
+const { name, size = 24, class: cls = '' } = Astro.props;
+---
+
+<svg
+  class={`icon ${cls}`}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={iconBody(name)}
+/>

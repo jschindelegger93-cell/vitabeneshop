@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faq } from '../lib/content';
+import { faqSchema } from '../lib/schema';
+const themen = [...new Set(faq.map((f) => f.thema))];
+---
+<Layout title="Fragen & Antworten | vitabene Shop" description="Antworten zu Lieferung, Bezahlung, Miete, Kostenzuschüssen und Beratung im vitabene Shop." schema={[faqSchema(faq)]}>
+  <PageHead crumbs={[{ label: 'Fragen & Antworten' }]} eyebrow="FAQ" title="Fragen & Antworten" lead="Kurz und ehrlich beantwortet. Ihre Frage fehlt? Rufen Sie uns an." />
+  <section class="sec" style="padding-top:2.5rem">
+    <div class="wrap">
+      {themen.map((t) => (
+        <div style="margin-bottom:2.5rem">
+          <h2 class="center" style="font-size:1.6rem">{t}</h2>
+          <Faq items={faq.filter((f) => f.thema === t)} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Layout>

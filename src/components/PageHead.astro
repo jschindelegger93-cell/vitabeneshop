@@ -1,0 +1,15 @@
+---
+const { crumbs = [], title, lead, eyebrow } = Astro.props;
+---
+<section class="phead">
+  <div class="wrap">
+    <nav aria-label="Brotkrumen"><ol class="crumbs">
+      <li><a href="/">Start</a></li>
+      {crumbs.map((c: any) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+    </ol></nav>
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,234 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { produkte, kategorien, situationen, faq, ratgeber, settings as s, euro } from '../lib/content';
+import { faqSchema } from '../lib/schema';
+
+const best = produkte.filter((p) => p.bestseller).slice(0, 4);
+const bett = produkte.find((p) => p.slug === 'pflegebett-komfort')!;
+const homeFaq = faq.filter((_, i) => [0, 2, 4, 5, 7, 9].includes(i));
+---
+
+<Layout
+  title="Pflegehilfsmittel online kaufen & mieten | vitabene Shop"
+  description="Pflegebetten, Rollatoren, Bad-Hilfen und Inkontinenzprodukte – ausgewählt vom Team der vitabene 24-Stunden-Betreuung. Lieferung in 2–3 Werktagen."
+  schema={[faqSchema(homeFaq)]}
+>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow">Pflegehilfsmittel · Kaufen & Mieten</span>
+        <h1>Gut leben zu Hause – <mark>sicher</mark> und <mark>selbstbestimmt</mark>.</h1>
+        <p class="hero__sub">
+          Hilfsmittel für jede Lebensphase ab 50: vom Nachtlicht bis zum Pflegebett. Ausgewählt von Menschen, die täglich
+          Familien in der Betreuung begleiten. Geliefert in 2–3 Werktagen.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--primary" href="/produkte/" data-track="cta_click" data-pos="hero">Zum Sortiment<Icon name="arrow-right" size={20} /></a>
+          <a class="btn btn--outline" href="/pflegebett-mieten/" data-track="cta_click" data-pos="hero-2">Pflegebett mieten ab {euro(bett.miete)} / Monat</a>
+        </div>
+        <ul class="checks">
+          <li><Icon name="check" size={22} />Ausgewählt vom Team der vitabene 24-Stunden-Betreuung</li>
+          <li><Icon name="check" size={22} />Versandkostenfrei ab {euro(s.versandfreiAb)} · Kauf auf Rechnung</li>
+          <li><Icon name="check" size={22} />Persönliche Beratung am Telefon – kostenlos</li>
+        </ul>
+      </div>
+      <div class="hero__media">
+        <div class="ph ph--hero">
+          <Icon name="hand-heart" size={120} />
+          <span class="ph__label">Bildplatz: Betreuerin und Seniorin im Wohnzimmer, Mostviertel – echtes vitabene-Foto einsetzen</span>
+        </div>
+        <div class="float float--tr">
+          <span class="float__ic"><Icon name="truck" /></span>
+          <span><strong>In 2–3 Werktagen bei Ihnen</strong>Pflegebetten inkl. Aufbau</span>
+        </div>
+        <div class="float float--bl">
+          <span class="avatar">vb</span>
+          <span><strong>Ihr vitabene-Team</strong>berät Sie persönlich</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Unsere Versprechen">
+    <div class="wrap trust__grid">
+      <div class="trust__item"><span class="ic-box"><Icon name="truck" /></span><span><strong>2–3 Werktage</strong>Lieferung in ganz Österreich</span></div>
+      <div class="trust__item"><span class="ic-box"><Icon name="badge-check" /></span><span><strong>Kauf auf Rechnung</strong>14 Tage Rückgaberecht</span></div>
+      <div class="trust__item"><span class="ic-box"><Icon name="refresh-cw" /></span><span><strong>Kaufen oder mieten</strong>monatlich kündbar</span></div>
+      <div class="trust__item"><span class="ic-box"><Icon name="phone" /></span><span><strong>Echte Beratung</strong>{s.zeiten}</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Wie können wir helfen?</span>
+        <h2>Was beschäftigt Sie gerade?</h2>
+        <p>Wählen Sie Ihre Situation – wir zeigen Ihnen, was sich in der Praxis bewährt hat.</p>
+      </div>
+      <div class="tiles">
+        {
+          situationen.map((x) => (
+            <a class="tile" href={`/produkte/?situation=${x.slug}`} data-track="cta_click" data-pos="situation">
+              <span class="ic-box"><Icon name={x.icon} /></span>
+              <span><strong>{x.name}</strong>{x.kurz}</span>
+            </a>
+          ))
+        }
+        <a class="tile" href="/finder/" style="background:var(--navy);border-color:var(--navy);color:#d7dcf0" data-track="cta_click" data-pos="finder-tile">
+          <span class="ic-box" style="background:var(--amber)"><Icon name="search" /></span>
+          <span><strong style="color:#fff">Hilfsmittel-Finder</strong>4 Fragen, ca. 1 Minute – Ihre persönliche Empfehlung</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Bestseller</span>
+        <h2>Das wird am häufigsten gebraucht</h2>
+        <p>Alle Preise inklusive Umsatzsteuer. Viele Hilfsmittel können Sie auch mieten.</p>
+      </div>
+      <div class="rail">{best.map((p) => <ProductCard p={p} />)}</div>
+      <p class="center" style="margin-top:2rem"><a class="btn btn--outline" href="/produkte/">Alle {produkte.length} Produkte ansehen</a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Sortiment</span>
+        <h2>Für jeden Lebensbereich das Richtige</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          kategorien.map((k) => (
+            <a class="cat" href={`/kategorie/${k.slug}/`}>
+              <span class="ic-box"><Icon name={k.icon} size={28} /></span>
+              <strong>{k.name}</strong>
+              <span>{k.kurz}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--sand" id="kaufen-oder-mieten">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Pflegebett: kaufen oder mieten?</span>
+        <h2>Beides ist gut – je nach Situation</h2>
+        <p>Faustregel: Brauchen Sie das Bett voraussichtlich länger als ein Jahr, ist der Kauf günstiger. Wir rechnen Ihnen beides ehrlich durch.</p>
+      </div>
+      <div class="duo">
+        <div class="plan plan--rec">
+          <span class="plan__badge">Flexibel</span>
+          <h3><Icon name="refresh-cw" size={22} class="inline" /> Mieten</h3>
+          <p class="plan__price">ab {euro(bett.miete)} <small>/ Monat*</small></p>
+          <ul class="checks">
+            <li><Icon name="check" size={22} />Ideal nach dem Spital oder wenn die Dauer unklar ist</li>
+            <li><Icon name="check" size={22} />Lieferung, Aufbau und Einschulung inklusive</li>
+            <li><Icon name="check" size={22} />Monatlich kündbar, Abholung inklusive</li>
+            <li><Icon name="check" size={22} />Miete wird bei Kauf in den ersten 3 Monaten angerechnet</li>
+          </ul>
+          <div class="plan__foot">
+            <a class="btn btn--primary" href="/pflegebett-mieten/">Alles zur Vermietung</a>
+            <button class="link-arrow" type="button" data-modal data-produkt="Pflegebett" data-variante="Mieten">Mietanfrage starten <Icon name="arrow-right" size={18} /></button>
+          </div>
+        </div>
+        <div class="plan">
+          <span class="plan__badge">Langfristig</span>
+          <h3>Kaufen</h3>
+          <p class="plan__price">ab {euro(bett.preis)} <small>einmalig</small></p>
+          <ul class="checks">
+            <li><Icon name="check" size={22} />Ideal bei dauerhafter Pflege zu Hause</li>
+            <li><Icon name="check" size={22} />Neues Bett mit Seitengittern und Aufrichter</li>
+            <li><Icon name="check" size={22} />In 2–3 Werktagen geliefert und aufgebaut</li>
+            <li><Icon name="check" size={22} />Service und Ersatzteile auch nach Jahren</li>
+          </ul>
+          <div class="plan__foot">
+            <a class="btn btn--outline" href="/kategorie/pflegebetten/">Pflegebetten ansehen</a>
+            <button class="link-arrow" type="button" data-modal data-produkt="Pflegebett" data-variante="Kaufen">Beratung anfragen <Icon name="arrow-right" size={18} /></button>
+          </div>
+        </div>
+      </div>
+      <p class="small center" style="margin-top:1.25rem">* Richtpreis für das Pflegebett Komfort im Liefergebiet. Den verbindlichen Preis erhalten Sie im persönlichen Angebot.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--navy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">So läuft's ab</span>
+        <h2>Kein Konto, keine Vorauszahlung</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Auswählen</h3><p>Produkte in den Warenkorb legen – oder kurz anrufen und beraten lassen.</p><em>ca. 5 Minuten</em></li>
+        <li><h3>Bestellen</h3><p>Adresse eingeben, fertig. Sie brauchen kein Kundenkonto.</p><em>Kauf auf Rechnung</em></li>
+        <li><h3>Erhalten</h3><p>Wir liefern nach Hause. Pflegebetten bauen wir im Wohnraum auf.</p><em>2–3 Werktage</em></li>
+        <li><h3>In Ruhe testen</h3><p>Passt etwas nicht, nehmen wir es zurück.</p><em>14 Tage Rückgabe</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--white">
+    <div class="wrap split">
+      <div class="ph ph--wide">
+        <Icon name="users" size={96} />
+        <span class="ph__label">Bildplatz: vitabene-Team in Hollenstein an der Ybbs</span>
+      </div>
+      <div>
+        <span class="eyebrow">Warum vitabene</span>
+        <h2>Wir wissen, was im Pflegealltag wirklich hilft</h2>
+        <div class="args">
+          <div><h3>Erfahrung aus der Betreuung</h3><p>vitabene organisiert 24-Stunden-Betreuung in ganz Österreich. Unsere Empfehlungen kommen aus dem Alltag, nicht aus dem Katalog.</p></div>
+          <div><h3>Ehrliche Beratung</h3><p>Wir sagen Ihnen, was Sie brauchen – und was nicht. Manchmal reichen drei Nachtlichter statt eines Umbaus.</p></div>
+          <div><h3>Ein Sortiment statt tausend Varianten</h3><p>Pro Bedarf ein bis zwei bewährte Produkte. Das spart Ihnen stundenlanges Vergleichen.</p></div>
+          <div><h3>Für jede Lebensphase</h3><p>Von der Vorsorge mit 55 bis zur Pflege im Bett: Wir begleiten Sie und Ihre Familie.</p></div>
+        </div>
+        <p style="margin-top:1.5rem"><a class="link-arrow" href="/ueber-uns/">Mehr über uns <Icon name="arrow-right" size={18} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Ratgeber</span>
+        <h2>Gut informiert entscheiden</h2>
+        <p>Verständliche Antworten auf die Fragen, die Familien uns am häufigsten stellen.</p>
+      </div>
+      <div class="grid grid--3">
+        {
+          ratgeber.slice(0, 3).map((a) => (
+            <a class="acard" href={`/ratgeber/${a.slug}/`}>
+              <span class="tag">{a.kategorie}</span>
+              <strong>{a.titel}</strong>
+              <span>{a.teaser}</span>
+              <span class="more">Weiterlesen →</span>
+            </a>
+          ))
+        }
+      </div>
+      <p style="margin-top:1.5rem"><a class="link-arrow" href="/ratgeber/">Alle {ratgeber.length} Ratgeber-Artikel <Icon name="arrow-right" size={18} /></a></p>
+    </div>
+  </section>
+
+  <section class="sec sec--white">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Häufige Fragen</span>
+        <h2>Kurz und ehrlich beantwortet</h2>
+      </div>
+      <Faq items={homeFaq} />
+      <p class="center" style="margin-top:1.5rem"><a class="link-arrow" href="/faq/">Alle Fragen & Antworten <Icon name="arrow-right" size={18} /></a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
