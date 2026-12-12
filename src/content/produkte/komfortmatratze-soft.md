@@ -1,5 +1,6 @@
 ---
 name: "vitabene Pflegebett-Matratze Soft"
+bild: "photo-1506720186575-11354d325017"
 kategorie: pflegebetten
 icon: layers
 preis: 229

@@ -1,10 +1,72 @@
 [
-  { "slug": "pflegebetten", "name": "Pflegebetten & Schlafen", "kurz": "Pflegebetten kaufen oder mieten, Matratzen und Zubehör", "icon": "bed-double", "text": "Ein gutes Pflegebett erleichtert das Aufstehen, die Pflege und den Schlaf. Sie können unsere Betten kaufen oder monatsweise mieten – inklusive Lieferung, Aufbau und Einschulung." },
-  { "slug": "mobilitaet", "name": "Mobilität", "kurz": "Rollatoren, Rollstühle und Gehhilfen", "icon": "footprints", "text": "Wer sicher geht, bleibt selbstständig. Hier finden Sie Gehhilfen für drinnen und draußen – leicht, faltbar und sofort einsatzbereit." },
-  { "slug": "bad", "name": "Bad & WC", "kurz": "Sicher duschen, baden und aufstehen", "icon": "bath", "text": "Das Bad ist der häufigste Sturzort im Haushalt. Mit wenigen Hilfsmitteln wird es sicher – ganz ohne Umbau." },
-  { "slug": "hygiene", "name": "Inkontinenz & Hygiene", "kurz": "Diskret geliefert, auf Wunsch im Abo", "icon": "droplets", "text": "Inkontinenz- und Pflegeprodukte kommen bei uns neutral verpackt und auf Wunsch automatisch im gewählten Rhythmus." },
-  { "slug": "transfer", "name": "Transfer & Lagerung", "kurz": "Rückenschonend umsetzen und lagern", "icon": "move", "text": "Heben belastet den Rücken und verunsichert beide Seiten. Diese Hilfen machen das Umsetzen und Lagern leichter und sicherer." },
-  { "slug": "alltag", "name": "Sicherheit & Alltag", "kurz": "Notruf, Sturzvorsorge und kleine Helfer", "icon": "shield-check", "text": "Kleine Dinge, große Wirkung: vom Nachtlicht bis zum Notruf-Armband." },
-  { "slug": "vital", "name": "Gesundheit & Vitalität", "kurz": "Aktiv und gesund bleiben ab 50", "icon": "heart-pulse", "text": "Vorsorge beginnt lange vor der Pflege. Produkte, die Ihnen helfen, fit und selbstbestimmt zu bleiben." },
-  { "slug": "pakete", "name": "Pakete", "kurz": "Fertig zusammengestellt, günstiger im Set", "icon": "gift", "text": "Unsere Betreuungsteams wissen, was in welcher Situation gebraucht wird. Diese Pakete sparen Zeit und Geld." }
+  {
+    "slug": "pflegebetten",
+    "name": "Pflegebetten & Schlafen",
+    "kurz": "Pflegebetten kaufen oder mieten, Matratzen und Zubehör",
+    "icon": "bed-double",
+    "text": "Ein gutes Pflegebett erleichtert das Aufstehen, die Pflege und den Schlaf. Sie können unsere Betten kaufen oder monatsweise mieten – inklusive Lieferung, Aufbau und Einschulung."
+  },
+  {
+    "slug": "mobilitaet",
+    "name": "Mobilität",
+    "kurz": "Rollatoren, Rollstühle und Gehhilfen",
+    "icon": "footprints",
+    "text": "Wer sicher geht, bleibt selbstständig. Hier finden Sie Gehhilfen für drinnen und draußen – leicht, faltbar und sofort einsatzbereit."
+  },
+  {
+    "slug": "bad",
+    "name": "Bad & WC",
+    "kurz": "Sicher duschen, baden und aufstehen",
+    "icon": "bath",
+    "text": "Das Bad ist der häufigste Sturzort im Haushalt. Mit wenigen Hilfsmitteln wird es sicher – ganz ohne Umbau."
+  },
+  {
+    "slug": "hygiene",
+    "name": "Inkontinenz & Hygiene",
+    "kurz": "Diskret geliefert, auf Wunsch im Abo",
+    "icon": "droplets",
+    "text": "Inkontinenz- und Pflegeprodukte kommen bei uns neutral verpackt und auf Wunsch automatisch im gewählten Rhythmus."
+  },
+  {
+    "slug": "transfer",
+    "name": "Transfer & Lagerung",
+    "kurz": "Rückenschonend umsetzen und lagern",
+    "icon": "move",
+    "text": "Heben belastet den Rücken und verunsichert beide Seiten. Diese Hilfen machen das Umsetzen und Lagern leichter und sicherer."
+  },
+  {
+    "slug": "alltag",
+    "name": "Sicherheit & Alltag",
+    "kurz": "Notruf, Sturzvorsorge und kleine Helfer",
+    "icon": "shield-check",
+    "text": "Kleine Dinge, große Wirkung: vom Nachtlicht bis zum Notruf-Armband."
+  },
+  {
+    "slug": "vital",
+    "name": "Longevity & Vitalität",
+    "kurz": "Kraft, Gleichgewicht und Vorsorge ab 50",
+    "icon": "heart-pulse",
+    "text": "Lange gesund und selbstständig bleiben beginnt mit Bewegung, gutem Schlaf und dem Wissen um die eigenen Werte. Hier finden Sie einfache Helfer dafür."
+  },
+  {
+    "slug": "natur",
+    "name": "Naturprodukte",
+    "kurz": "Kräuter, Balsame und Zirbe aus europäischer Tradition",
+    "icon": "leaf",
+    "text": "Was in Klostergärten und auf Almwiesen seit Jahrhunderten geschätzt wird: sorgfältig ausgewählte Naturprodukte in bester Qualität. Wir versprechen keine Heilwirkung – nur ehrliche Zutaten und gute Herkunft."
+  },
+  {
+    "slug": "ernaehrung",
+    "name": "Ernährung",
+    "kurz": "Trinknahrung, Eiweiß und Genuss bei besonderem Bedarf",
+    "icon": "apple",
+    "text": "Wenn der Appetit nachlässt, das Schlucken schwerfällt oder der Zucker im Blick bleiben muss: Produkte, die das Essen und Trinken leichter machen. Bitte stimmen Sie medizinische Ernährung mit Ihrer Ärztin oder Ihrem Arzt ab."
+  },
+  {
+    "slug": "pakete",
+    "name": "Pakete",
+    "kurz": "Fertig zusammengestellt, günstiger im Set",
+    "icon": "gift",
+    "text": "Unsere Betreuungsteams wissen, was in welcher Situation gebraucht wird. Diese Pakete sparen Zeit und Geld."
+  }
 ]

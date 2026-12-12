@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
+import Bild from '../../components/Bild.astro';
 import PageHead from '../../components/PageHead.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Faq from '../../components/Faq.astro';
@@ -25,6 +26,7 @@ const pfaq = [
 const product = {
   '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.kurz, category: k.name,
   brand: { '@type': 'Brand', name: 'vitabene' },
+  ...(p.bild?.startsWith('photo-') ? { image: `https://images.unsplash.com/${p.bild}?w=1200&auto=format&q=75` } : {}),
   offers: { '@type': 'Offer', price: p.preis, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: new URL(`/produkte/${p.slug}/`, Astro.site).href },
 };
 ---
@@ -33,9 +35,10 @@ const product = {
   <section class="sec" style="padding-top:2.5rem">
     <div class="wrap pd">
       <div class="pd__media">
-        <div class="pvis pvis--lg">
+        <div class={`pvis pvis--lg ${p.bild ? 'pvis--img' : ''}`}>
           {p.badge && <span class="badge">{p.badge}</span>}
-          <Icon name={p.icon} size={160} /><span class="pvis__cap">Produktfoto folgt</span>
+          {p.bild ? <Bild src={p.bild} alt={`Symbolbild: ${p.name}`} w={800} h={800} eager /> : <Icon name={p.icon} size={160} />}
+          <span class="pvis__cap">{p.bild ? 'Symbolbild – Produkt kann abweichen' : 'Produktfoto folgt'}</span>
         </div>
       </div>
       <div>

@@ -1,5 +1,6 @@
 ---
 name: "vitabene Lagerungskissen-Set"
+bild: "photo-1600414428640-f78a67c2aa3b"
 kategorie: transfer
 icon: sofa
 preis: 89

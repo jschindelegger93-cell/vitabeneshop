@@ -1,5 +1,6 @@
 ---
 name: "vitabene Bewegungstrainer Mini"
+bild: "photo-1773227060944-dc7b00b09ae2"
 kategorie: vital
 icon: activity
 preis: 79

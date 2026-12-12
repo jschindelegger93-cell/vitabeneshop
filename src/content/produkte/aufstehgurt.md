@@ -1,5 +1,6 @@
 ---
 name: "vitabene Aufstehgurt"
+bild: "photo-1765896387387-0538bc9f997e"
 kategorie: transfer
 icon: hand-helping
 preis: 44.9

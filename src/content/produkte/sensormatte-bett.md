@@ -1,5 +1,6 @@
 ---
 name: "vitabene Sensormatte Bett"
+bild: "photo-1699610587645-64e75ae457ce"
 kategorie: alltag
 icon: siren
 preis: 189

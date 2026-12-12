@@ -1,5 +1,6 @@
 ---
 name: "vitabene Faltrollstuhl Reise"
+bild: "photo-1642680936843-b09109c69104"
 kategorie: mobilitaet
 icon: accessibility
 preis: 349

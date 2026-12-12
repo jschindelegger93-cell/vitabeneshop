@@ -1,5 +1,6 @@
 ---
 name: "vitabene Wärmekissen Nacken & Rücken"
+bild: "photo-1552650272-b8a34e21bc4b"
 kategorie: vital
 icon: thermometer
 preis: 39.9

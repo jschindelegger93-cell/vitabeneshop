@@ -1,5 +1,6 @@
 ---
 name: "vitabene Einlagen Diskret"
+bild: "photo-1760722974657-f64bce2f9cc5"
 kategorie: hygiene
 icon: droplets
 preis: 24.9

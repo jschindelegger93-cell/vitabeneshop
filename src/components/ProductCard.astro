@@ -1,11 +1,12 @@
 ---
 import Icon from './Icon.astro';
+import Bild from './Bild.astro';
 import { euro, kat } from '../lib/content';
 const { p } = Astro.props;
 ---
 <article class="pcard" data-card data-kat={p.kategorie} data-preis={p.preis} data-miete={p.miete ? '1' : '0'} data-best={p.bestseller ? '1' : '0'} data-sit={(p.situationen || []).join(' ')}>
   {p.badge && <span class={`badge ${p.badge.startsWith('Sie sparen') || p.badge.startsWith('Im Abo') ? 'badge--amber' : ''}`}>{p.badge}</span>}
-  <div class="pvis"><Icon name={p.icon} size={96} /><span class="pvis__cap">Produktfoto folgt</span></div>
+  {p.bild ? <div class="pvis pvis--img"><Bild src={p.bild} alt={`Symbolbild: ${p.name}`} /><span class="pvis__cap">Symbolbild</span></div> : <div class="pvis"><Icon name={p.icon} size={96} /><span class="pvis__cap">Produktfoto folgt</span></div>}
   <div class="pcard__body">
     <span class="pcard__cat">{kat(p.kategorie).name}</span>
     <a class="pcard__name" href={`/produkte/${p.slug}/`}>{p.name.replace('vitabene ', '')}</a>

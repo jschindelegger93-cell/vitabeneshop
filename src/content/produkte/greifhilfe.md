@@ -1,5 +1,6 @@
 ---
 name: "vitabene Greifhilfe 80 cm"
+bild: "photo-1762955911431-4c44c7c3f408"
 kategorie: alltag
 icon: grip
 preis: 16.9

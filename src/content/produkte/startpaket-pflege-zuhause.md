@@ -1,5 +1,6 @@
 ---
 name: "vitabene Startpaket Pflege zu Hause"
+bild: "photo-1513201099705-a9746e1e201f"
 kategorie: pakete
 icon: gift
 preis: 149

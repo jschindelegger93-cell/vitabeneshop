@@ -1,5 +1,6 @@
 ---
 name: "vitabene Blutdruckmessgerät Oberarm"
+bild: "photo-1615486511484-92e172cc4fe0"
 kategorie: vital
 icon: heart-pulse
 preis: 49.9

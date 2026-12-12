@@ -1,5 +1,6 @@
 ---
 name: "vitabene Toilettensitzerhöhung Plus"
+bild: "photo-1656646523723-b660b32dbaaf"
 kategorie: bad
 icon: toilet
 preis: 64.9

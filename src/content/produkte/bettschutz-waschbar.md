@@ -1,5 +1,6 @@
 ---
 name: "vitabene Bettschutz Waschbar 2er-Set"
+bild: "photo-1724847885015-be191f1a47ef"
 kategorie: hygiene
 icon: layers
 preis: 34.9

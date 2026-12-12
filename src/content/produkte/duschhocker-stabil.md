@@ -1,5 +1,6 @@
 ---
 name: "vitabene Duschhocker Stabil"
+bild: "photo-1584622650111-993a426fbf0a"
 kategorie: bad
 icon: shower-head
 preis: 59.9

@@ -1,5 +1,6 @@
 ---
 name: "vitabene Rollator Leicht"
+bild: "photo-1753698136604-ecdc2d419601"
 kategorie: mobilitaet
 icon: footprints
 preis: 229

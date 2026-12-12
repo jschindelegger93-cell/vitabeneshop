@@ -1,5 +1,6 @@
 ---
 name: "vitabene Tablettenbox Woche"
+bild: "photo-1789983361946-1dd2258c7470"
 kategorie: alltag
 icon: pill
 preis: 19.9

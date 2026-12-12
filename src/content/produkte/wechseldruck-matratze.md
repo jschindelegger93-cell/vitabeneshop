@@ -1,5 +1,6 @@
 ---
 name: "vitabene Wechseldruck-Matratze Air"
+bild: "photo-1647376036543-f9f543601a1d"
 kategorie: pflegebetten
 icon: waves
 preis: 349

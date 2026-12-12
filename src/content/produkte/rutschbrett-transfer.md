@@ -1,5 +1,6 @@
 ---
 name: "vitabene Rutschbrett Transfer"
+bild: "photo-1764006145420-df3006edf060"
 kategorie: transfer
 icon: move
 preis: 79

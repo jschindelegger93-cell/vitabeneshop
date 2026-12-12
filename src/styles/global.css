@@ -409,3 +409,12 @@ select, input, textarea { font: inherit; font-size: 1rem; }
 @media (max-width: 767px) { .tlog { bottom: 70px; left: 8px; transform: scale(0.85); transform-origin: left bottom; } .hero .cta-row .btn { width: 100%; } }
 .ph--hero { background: linear-gradient(150deg, var(--navy-100) 0%, var(--sand) 55%, var(--amber-100) 100%); }
 h3 .icon.inline { display: inline; vertical-align: -3px; }
+
+/* Fotos */
+.pvis--img::after { display: none; }
+.pvis--img img, .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pvis--img { overflow: hidden; background: var(--sand); }
+.pvis--img .pvis__cap { background: rgba(255,255,255,.85); padding: .15rem .5rem; border-radius: 999px; color: var(--ink); }
+.pcard .pvis--img img { transition: transform .4s; }
+@media (hover: hover) { .pcard:hover .pvis--img img { transform: scale(1.04); } }
+.grid--4 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }

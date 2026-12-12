@@ -1,5 +1,6 @@
 ---
 name: "vitabene Drehscheibe"
+bild: "photo-1773227055624-07b515ba87c5"
 kategorie: transfer
 icon: refresh-cw
 preis: 69

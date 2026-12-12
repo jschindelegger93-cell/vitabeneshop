@@ -1,5 +1,6 @@
 ---
 name: "vitabene Ess- und Trink-Set"
+bild: "photo-1571934811356-5cc061b6821f"
 kategorie: alltag
 icon: cup-soda
 preis: 24.9

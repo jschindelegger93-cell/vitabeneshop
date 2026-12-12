@@ -1,5 +1,6 @@
 ---
 name: "vitabene Sicherheitspaket Bad"
+bild: "photo-1631889993959-41b4e9c6e3c5"
 kategorie: pakete
 icon: shield-check
 preis: 169

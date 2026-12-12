@@ -1,5 +1,6 @@
 ---
 name: "vitabene Notruf-Armband"
+bild: "photo-1762955911769-d652ceaa94bb"
 kategorie: alltag
 icon: bell-ring
 preis: 149

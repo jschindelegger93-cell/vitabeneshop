@@ -1,5 +1,6 @@
 ---
 name: "vitabene Wohnungsrollator Schmal"
+bild: "photo-1753698136554-55ab1116b5de"
 kategorie: mobilitaet
 icon: house
 preis: 189

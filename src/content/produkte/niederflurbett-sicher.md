@@ -1,5 +1,6 @@
 ---
 name: "vitabene Niederflurbett Sicher"
+bild: "photo-1778151270902-cb0ca572f2ee"
 kategorie: pflegebetten
 icon: bed
 preis: 3290

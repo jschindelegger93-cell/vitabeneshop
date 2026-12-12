@@ -1,5 +1,6 @@
 ---
 name: "vitabene Hautpflege-Set Sanft"
+bild: "photo-1608068811588-3a67006b7489"
 kategorie: hygiene
 icon: hand-heart
 preis: 29.9

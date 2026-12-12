@@ -1,5 +1,6 @@
 ---
 name: "vitabene Inkontinenz-Pants Monatsbox"
+bild: "photo-1782405183299-f177ddb3f437"
 kategorie: hygiene
 icon: package
 preis: 39.9

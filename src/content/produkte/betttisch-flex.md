@@ -1,5 +1,6 @@
 ---
 name: "vitabene Betttisch Flex"
+bild: "photo-1552858725-2758b5fb1286"
 kategorie: pflegebetten
 icon: lamp
 preis: 129

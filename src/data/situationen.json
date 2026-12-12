@@ -1,9 +1,56 @@
 [
-  { "slug": "nach-spital", "name": "Nach dem Spital", "kurz": "Entlassung steht bevor – was brauchen wir zu Hause?", "icon": "house" },
-  { "slug": "bettlaegerig", "name": "Pflege im Bett", "kurz": "Gut liegen, sicher lagern, leichter pflegen", "icon": "bed-double" },
-  { "slug": "sturz", "name": "Stürze vermeiden", "kurz": "Bad, Schlafzimmer und Wege sicher machen", "icon": "shield-check" },
-  { "slug": "mobil", "name": "Mobil bleiben", "kurz": "Sicher gehen – in der Wohnung und draußen", "icon": "footprints" },
-  { "slug": "inkontinenz", "name": "Inkontinenz", "kurz": "Diskret versorgt, verlässlich geliefert", "icon": "droplets" },
-  { "slug": "angehoerige", "name": "Ich pflege jemanden", "kurz": "Entlastung für pflegende Angehörige", "icon": "hand-heart" },
-  { "slug": "vital", "name": "Aktiv ab 50", "kurz": "Vorsorgen und in Bewegung bleiben", "icon": "heart-pulse" }
+  {
+    "slug": "nach-spital",
+    "name": "Nach dem Spital",
+    "kurz": "Entlassung steht bevor – was brauchen wir zu Hause?",
+    "icon": "house"
+  },
+  {
+    "slug": "bettlaegerig",
+    "name": "Pflege im Bett",
+    "kurz": "Gut liegen, sicher lagern, leichter pflegen",
+    "icon": "bed-double"
+  },
+  {
+    "slug": "sturz",
+    "name": "Stürze vermeiden",
+    "kurz": "Bad, Schlafzimmer und Wege sicher machen",
+    "icon": "shield-check"
+  },
+  {
+    "slug": "mobil",
+    "name": "Mobil bleiben",
+    "kurz": "Sicher gehen – in der Wohnung und draußen",
+    "icon": "footprints"
+  },
+  {
+    "slug": "inkontinenz",
+    "name": "Inkontinenz",
+    "kurz": "Diskret versorgt, verlässlich geliefert",
+    "icon": "droplets"
+  },
+  {
+    "slug": "angehoerige",
+    "name": "Ich pflege jemanden",
+    "kurz": "Entlastung für pflegende Angehörige",
+    "icon": "hand-heart"
+  },
+  {
+    "slug": "vital",
+    "name": "Lange fit bleiben",
+    "kurz": "Longevity: vorsorgen, bewegen, messen",
+    "icon": "heart-pulse"
+  },
+  {
+    "slug": "natur",
+    "name": "Natürlich wohlfühlen",
+    "kurz": "Kräuter, Zirbe und Pflege aus der Natur",
+    "icon": "leaf"
+  },
+  {
+    "slug": "ernaehrung",
+    "name": "Essen & Trinken",
+    "kurz": "Wenn Appetit oder Schlucken nachlassen",
+    "icon": "apple"
+  }
 ]

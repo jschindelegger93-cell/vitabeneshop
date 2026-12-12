@@ -1,5 +1,6 @@
 ---
 name: "vitabene Anti-Rutsch-Socken 3er-Set"
+bild: "photo-1730448111621-c0524e75b0e8"
 kategorie: alltag
 icon: footprints
 preis: 19.9

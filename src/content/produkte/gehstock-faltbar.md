@@ -1,5 +1,6 @@
 ---
 name: "vitabene Gehstock Faltbar"
+bild: "photo-1763908189432-1a992461522c"
 kategorie: mobilitaet
 icon: grip
 preis: 34.9

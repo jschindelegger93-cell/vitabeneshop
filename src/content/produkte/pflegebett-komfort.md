@@ -1,5 +1,6 @@
 ---
 name: "vitabene Pflegebett Komfort"
+bild: "photo-1512678080530-7760d81faba6"
 kategorie: pflegebetten
 icon: bed-double
 preis: 1049

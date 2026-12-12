@@ -1,5 +1,6 @@
 ---
 name: "vitabene Toilettenstuhl Mobil"
+bild: "photo-1656646523588-e5e2575e2ec3"
 kategorie: bad
 icon: armchair
 preis: 119

@@ -1,5 +1,6 @@
 ---
 name: "vitabene Badewannenlift Sanft"
+bild: "photo-1620626011761-996317b8d101"
 kategorie: bad
 icon: bath
 preis: 449

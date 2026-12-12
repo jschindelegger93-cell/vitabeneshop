@@ -1,5 +1,6 @@
 ---
 name: "vitabene Haltegriff-Set Bad"
+bild: "photo-1656646523653-fffffc75b0e5"
 kategorie: bad
 icon: grip
 preis: 39.9

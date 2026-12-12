@@ -1,5 +1,6 @@
 ---
 name: "vitabene Duschstuhl Komfort"
+bild: "photo-1697652973421-0d688f661d89"
 kategorie: bad
 icon: armchair
 preis: 89

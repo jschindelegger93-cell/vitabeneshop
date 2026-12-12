@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import Bild from '../components/Bild.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -20,10 +21,10 @@ const homeFaq = faq.filter((_, i) => [0, 2, 4, 5, 7, 9].includes(i));
   <section class="hero">
     <div class="wrap hero__grid">
       <div>
-        <span class="eyebrow">Pflegehilfsmittel · Kaufen & Mieten</span>
+        <span class="eyebrow">Gutes Leben · Pflege · Longevity</span>
         <h1>Gut leben zu Hause – <mark>sicher</mark> und <mark>selbstbestimmt</mark>.</h1>
         <p class="hero__sub">
-          Hilfsmittel für jede Lebensphase ab 50: vom Nachtlicht bis zum Pflegebett. Ausgewählt von Menschen, die täglich
+          Hilfsmittel, Naturprodukte und Ernährung für jede Lebensphase ab 50 – vom Kräutertee bis zum Pflegebett. Ausgewählt von Menschen, die täglich
           Familien in der Betreuung begleiten. Geliefert in 2–3 Werktagen.
         </p>
         <div class="cta-row">
@@ -37,10 +38,7 @@ const homeFaq = faq.filter((_, i) => [0, 2, 4, 5, 7, 9].includes(i));
         </ul>
       </div>
       <div class="hero__media">
-        <div class="ph ph--hero">
-          <Icon name="hand-heart" size={120} />
-          <span class="ph__label">Bildplatz: Betreuerin und Seniorin im Wohnzimmer, Mostviertel – echtes vitabene-Foto einsetzen</span>
-        </div>
+        <div class="ph ph--hero"><Bild src="photo-1762955911769-d652ceaa94bb" alt="Betreuerin mit zwei älteren Frauen beim Stricken" w={800} h={840} eager /></div>
         <div class="float float--tr">
           <span class="float__ic"><Icon name="truck" /></span>
           <span><strong>In 2–3 Werktagen bei Ihnen</strong>Pflegebetten inkl. Aufbau</span>
@@ -178,10 +176,7 @@ const homeFaq = faq.filter((_, i) => [0, 2, 4, 5, 7, 9].includes(i));
 
   <section class="sec sec--white">
     <div class="wrap split">
-      <div class="ph ph--wide">
-        <Icon name="users" size={96} />
-        <span class="ph__label">Bildplatz: vitabene-Team in Hollenstein an der Ybbs</span>
-      </div>
+      <div class="ph ph--wide"><Bild src="photo-1765896387387-0538bc9f997e" alt="Pflegekraft lächelt mit älterer Frau" w={800} h={500} /></div>
       <div>
         <span class="eyebrow">Warum vitabene</span>
         <h2>Wir wissen, was im Pflegealltag wirklich hilft</h2>

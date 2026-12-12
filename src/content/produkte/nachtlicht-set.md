@@ -1,5 +1,6 @@
 ---
 name: "vitabene Nachtlicht-Set mit Bewegungsmelder"
+bild: "photo-1774556443332-de783833a656"
 kategorie: alltag
 icon: lamp
 preis: 24.9

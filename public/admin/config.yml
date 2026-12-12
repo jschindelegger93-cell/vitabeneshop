@@ -19,8 +19,9 @@ collections:
     identifier_field: name
     fields:
       - { label: Name, name: name, widget: string, hint: "Mit 'vitabene' beginnen" }
-      - { label: Kategorie, name: kategorie, widget: select, options: [pflegebetten, mobilitaet, bad, hygiene, transfer, alltag, vital, pakete] }
+      - { label: Kategorie, name: kategorie, widget: select, options: [pflegebetten, mobilitaet, bad, hygiene, transfer, alltag, vital, natur, ernaehrung, pakete] }
       - { label: Icon (Lucide-Name), name: icon, widget: string, hint: "z. B. bed-double – Liste auf lucide.dev/icons" }
+      - { label: Bild (Unsplash-ID oder Pfad /img/...), name: bild, widget: string, required: false, hint: "z. B. photo-1512678080530-7760d81faba6 oder /img/mein-foto.jpg" }
       - { label: Kaufpreis in €, name: preis, widget: number, value_type: float }
       - { label: Alter Preis in € (Streichpreis), name: preisAlt, widget: number, value_type: float, required: false }
       - { label: Mietpreis pro Monat in €, name: miete, widget: number, value_type: float, required: false, hint: "Leer lassen, wenn nicht mietbar" }
@@ -31,7 +32,7 @@ collections:
       - { label: Nutzen-Satz, name: kurz, widget: text }
       - { label: Für wen geeignet, name: geeignet, widget: text }
       - { label: Lieferzeit, name: lieferzeit, widget: string, default: "2–3 Werktage" }
-      - { label: Situationen, name: situationen, widget: select, multiple: true, options: [nach-spital, bettlaegerig, sturz, mobil, inkontinenz, angehoerige, vital] }
+      - { label: Situationen, name: situationen, widget: select, multiple: true, options: [nach-spital, bettlaegerig, sturz, mobil, inkontinenz, angehoerige, vital, natur, ernaehrung] }
       - { label: Vorteile (3 Stück), name: vorteile, widget: list, field: { label: Vorteil, name: v, widget: string } }
       - label: Ausstattung & Daten
         name: ausstattung
@@ -50,7 +51,7 @@ collections:
     fields:
       - { label: Titel, name: titel, widget: string }
       - { label: Rubrik, name: kategorie, widget: string }
-      - { label: Passende Shop-Kategorien, name: kategorien, widget: select, multiple: true, options: [pflegebetten, mobilitaet, bad, hygiene, transfer, alltag, vital, pakete] }
+      - { label: Passende Shop-Kategorien, name: kategorien, widget: select, multiple: true, options: [pflegebetten, mobilitaet, bad, hygiene, transfer, alltag, vital, natur, ernaehrung, pakete] }
       - { label: Veröffentlicht am, name: datum, widget: datetime, format: "YYYY-MM-DD", time_format: false }
       - { label: Zuletzt aktualisiert, name: aktualisiert, widget: datetime, format: "YYYY-MM-DD", time_format: false }
       - { label: Lesezeit in Minuten, name: lesezeit, widget: number }
